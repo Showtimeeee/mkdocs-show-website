@@ -1,9 +1,10 @@
-# <div class="animate__animated animate__bounce">Тест по Flask</div>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-
-Пройди тест по Flask! 15 вопросов, которые проверят твои знания. После завершения теста ты получишь оценку твоего уровня.
-
 ---
+description: "Пройдите тест из 15 вопросов по Flask: маршруты, шаблоны, запросы, сессии и расширения."
+---
+
+# Тест по Flask
+
+Пройдите тест из 15 вопросов по Flask, которые проверят ваши знания. После завершения теста вы получите оценку своего уровня.
 
 <div id="quiz-container">
   <div id="question-container"></div>

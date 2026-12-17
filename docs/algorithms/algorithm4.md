@@ -96,7 +96,7 @@ def merge_sort(arr):
     </style>
 </head>
 <body>
-    <h1>Визуализация</h1>
+    <h2>Визуализация</h2>
     <div class="container" id="container"></div>
     <div class="buttons">
         <button class="btn" onclick="startSorting()">

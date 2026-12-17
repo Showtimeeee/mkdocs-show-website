@@ -1,7 +1,10 @@
-<div class="animate__animated animate__bounce">Тест по SQL</div>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+---
+description: "Пройдите тест из 16 вопросов по SQL: запросы, фильтрация, сортировки, соединения и агрегатные функции."
+---
 
-Пройди тест по SQL! 15 вопросов, которые проверят твои знания. После завершения теста ты получишь оценку твоего уровня.
+# Тест по SQL
+
+Пройдите тест из 16 вопросов по SQL, которые проверят ваши знания. После завершения теста вы получите оценку своего уровня.
 
 <div id="quiz-container">
   <div id="question-container"></div>

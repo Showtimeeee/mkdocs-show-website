@@ -1,0 +1,105 @@
+{#-
+  Based on Material for MkDocs 9.6.5 header partial.
+  The GitHub repository pill is replaced with an animated header mascot.
+-#}
+{% set class = "md-header" %}
+{% if "navigation.tabs.sticky" in features %}
+  {% set class = class ~ " md-header--shadow md-header--lifted" %}
+{% elif "navigation.tabs" not in features %}
+  {% set class = class ~ " md-header--shadow" %}
+{% endif %}
+<header class="{{ class }}" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
+    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-header__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
+      {% include "partials/logo.html" %}
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      {% set icon = config.theme.icon.menu or "material/menu" %}
+      {% include ".icons/" ~ icon ~ ".svg" %}
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            {{ config.site_name }}
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            {% if page.meta and page.meta.title %}
+              {{ page.meta.title }}
+            {% else %}
+              {{ page.title }}
+            {% endif %}
+          </span>
+        </div>
+      </div>
+    </div>
+    {% if config.theme.palette %}
+      {% if not config.theme.palette is mapping %}
+        {% include "partials/palette.html" %}
+      {% endif %}
+    {% endif %}
+    {% if not config.theme.palette is mapping %}
+      {% include "partials/javascripts/palette.html" %}
+    {% endif %}
+    {% if config.extra.alternate %}
+      {% include "partials/alternate.html" %}
+    {% endif %}
+    {% if "material/search" in config.plugins %}
+      <label class="md-header__button md-icon" for="__search">
+        {% set icon = config.theme.icon.search or "material/magnify" %}
+        {% include ".icons/" ~ icon ~ ".svg" %}
+      </label>
+      {% include "partials/search.html" %}
+    {% endif %}
+    <div class="header-cat" aria-hidden="true" title="Мяу!">
+      <span class="header-cat__bubble">мяу!</span>
+      <svg class="header-cat__svg" viewBox="0 0 72 48" xmlns="http://www.w3.org/2000/svg" focusable="false">
+        <g class="header-cat__tail">
+          <path d="M50 39 C64 40 68 27 61 17" fill="none" stroke="#f59e0b" stroke-width="5.2" stroke-linecap="round"/>
+          <circle cx="61" cy="17" r="2.5" fill="#fff7ed"/>
+        </g>
+        <g class="header-cat__body">
+          <path d="M23.5 48 C21.5 39.5 24.5 32.2 34 31 C44.5 32.2 48.5 39.5 46.5 48 Z" fill="#f59e0b"/>
+          <path d="M29 47.5 C28.5 42 31 38.4 34 38.2 C37 38.4 39.5 42 39 47.5 Z" fill="#fff7ed"/>
+          <ellipse cx="27.5" cy="46" rx="4" ry="2.4" fill="#fff7ed"/>
+          <ellipse cx="40.5" cy="46" rx="4" ry="2.4" fill="#fff7ed"/>
+          <path d="M23.5 32.4 C28 35.4 40 35.4 44.5 32.4" fill="none" stroke="#7c5cff" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="34" cy="36" r="2.3" fill="#22d3ee" stroke="#0e7490" stroke-width=".6"/>
+          <circle cx="33.3" cy="35.3" r=".6" fill="#fff" opacity=".8"/>
+        </g>
+        <g class="header-cat__head">
+          <g class="header-cat__ear header-cat__ear--left">
+            <path d="M21.5 19.5 L22.2 6.2 C22.3 5.4 23.2 5.1 23.9 5.6 L32.6 12.4 Z" fill="#f59e0b"/>
+            <path d="M23.8 15.8 L24.3 8.4 L29 12.4 Z" fill="#fb7185" opacity=".65"/>
+          </g>
+          <g class="header-cat__ear header-cat__ear--right">
+            <path d="M46.5 19.5 L45.8 6.2 C45.7 5.4 44.8 5.1 44.1 5.6 L35.4 12.4 Z" fill="#f59e0b"/>
+            <path d="M44.2 15.8 L43.7 8.4 L39 12.4 Z" fill="#fb7185" opacity=".65"/>
+          </g>
+          <path d="M20.6 23.2 C20.6 16.4 25.4 12.2 33.5 12.2 C41.6 12.2 46.4 16.4 46.4 23.2 C46.4 29.9 41.6 34 33.5 34 C25.4 34 20.6 29.9 20.6 23.2 Z" fill="#f59e0b"/>
+          <path d="M31.2 12.8 L31.8 16 M33.5 12.2 L33.5 15.8 M35.8 12.8 L35.2 16" fill="none" stroke="#d97706" stroke-width="1.4" stroke-linecap="round"/>
+          <ellipse cx="30" cy="28" rx="4.1" ry="3.3" fill="#fff7ed"/>
+          <ellipse cx="37" cy="28" rx="4.1" ry="3.3" fill="#fff7ed"/>
+          <path d="M32 25.3 Q33.5 24.4 35 25.3 Q34.5 27 33.5 27.1 Q32.5 27 32 25.3 Z" fill="#fb7185"/>
+          <path d="M33.5 27.1 Q33.4 29.3 31.3 29.2 M33.5 27.1 Q33.6 29.3 35.7 29.2" fill="none" stroke="#7c2d12" stroke-width=".9" stroke-linecap="round"/>
+          <g class="header-cat__eyes">
+            <circle cx="27.8" cy="22.2" r="2.1" fill="#241735"/>
+            <circle cx="39.2" cy="22.2" r="2.1" fill="#241735"/>
+            <circle cx="27.2" cy="21.6" r=".65" fill="#fff"/>
+            <circle cx="38.6" cy="21.6" r=".65" fill="#fff"/>
+            <circle cx="28.4" cy="22.8" r=".35" fill="#22d3ee"/>
+            <circle cx="39.8" cy="22.8" r=".35" fill="#22d3ee"/>
+          </g>
+          <path d="M25.5 27.2 L18.6 25.8 M25.5 29.1 L19.1 30.4 M41.5 27.2 L48.4 25.8 M41.5 29.1 L47.9 30.4" fill="none" stroke="#7c2d12" stroke-width=".9" stroke-linecap="round" opacity=".45"/>
+        </g>
+      </svg>
+    </div>
+  </nav>
+  {% if "navigation.tabs.sticky" in features %}
+    {% if "navigation.tabs" in features %}
+      {% include "partials/tabs.html" %}
+    {% endif %}
+  {% endif %}
+</header>

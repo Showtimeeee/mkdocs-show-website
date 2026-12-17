@@ -1,0 +1,17 @@
+# Local environment and build artifacts
+.venv/
+.venv-*/
+site/
+site-*/
+.cache/
+__pycache__/
+*.py[cod]
+
+# Logs
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

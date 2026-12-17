@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  <link rel="preload" href="{{ 'fonts/manrope-cyrillic-400-800.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ 'fonts/manrope-latin-400-800.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#0b1020">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ page.title | default(config.site_name, true) }} — {{ config.site_name }}">
+  {% if page.meta and page.meta.description %}
+    <meta property="og:description" content="{{ page.meta.description }}">
+  {% elif config.site_description %}
+    <meta property="og:description" content="{{ config.site_description }}">
+  {% endif %}
+  <script>
+    // Set the theme colour before paint to avoid a bright flash in dark mode.
+    (function () {
+      try {
+        var palette = JSON.parse(localStorage.getItem('__palette')) || {};
+        var scheme = palette.index === 0 ? '#0b1020' : '#f7f8fc';
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', scheme);
+      } catch (e) {}
+    })();
+  </script>
+{% endblock %}
+
+{% block container %}
+  {% if page.is_homepage %}
+    <div class="md-content home-shell" data-md-component="content">
+      {% include "partials/home.html" %}
+    </div>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}

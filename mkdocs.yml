@@ -1,82 +1,111 @@
 site_name: Showtime-Bro
+site_description: Практический IT-справочник без воды — гайды, статьи, тренажёры, паттерны и пет-проекты.
+site_author: Vadim
 site_url: https://showtimeeee.github.io/mkdocs-show-website/
+
+repo_url: https://github.com/Showtimeeee/mkdocs-show-website
+repo_name: Showtimeeee/mkdocs-show-website
+edit_uri: edit/main/docs/
+
 theme:
-  favicon: images/logo-ico.ico
-  logo: images/logo1.png
   name: material
-  language: ru  # Или другой нужный язык (важно для переводов)
+  custom_dir: overrides
+  language: ru
+  favicon: assets/favicon.svg
+  logo: assets/logo.svg
+  font: false
   features:
     - navigation.footer
+    - navigation.top
+    - navigation.tracking
+    - toc.follow
     - content.code.copy
     - content.action.edit
+    - search.highlight
+    - search.suggest
   palette:
     - scheme: slate
+      primary: custom
+      accent: custom
       toggle:
-        icon: material/brightness-4
-        name: Switch to light mode
+        icon: material/weather-sunny
+        name: Включить светлую тему
     - scheme: default
+      primary: custom
+      accent: custom
       toggle:
-        icon: material/brightness-7
-        name: Switch to dark mode
-    
+        icon: material/weather-night
+        name: Включить тёмную тему
 
 extra:
   analytics:
-      provider: google
-      property: G-CRWF7DFZHT
-      feedback:
-          title: Вам нравится эта страница?
-          ratings:
-            - icon: material/thumb-up-outline
-              name: Да
-              data: 1
-              note: Спасибо! Я рад, что вам понравилось.
-            - icon: material/thumb-down-outline
-              name: Нет
-              data: 0
-              note: Жаль, что вам не понравилось...
-  copyright: "Copyright © 2026 Vadim."
-  generator: false  # Скрываем надпись "Made with MkDocs"
+    provider: google
+    property: G-CRWF7DFZHT
+    feedback:
+      title: Вам нравится эта страница?
+      ratings:
+        - icon: material/thumb-up-outline
+          name: Да
+          data: 1
+          note: Спасибо! Я рад, что вам понравилось.
+        - icon: material/thumb-down-outline
+          name: Нет
+          data: 0
+          note: Жаль, что вам не понравилось...
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Showtimeeee
+      name: GitHub
+    - icon: fontawesome/solid/envelope
+      link: mailto:seevaa57@gmail.com
+      name: Email
+  generator: false
+  copyright: "Copyright &copy; 2026 Vadim · Showtime-Bro"
   translations:
-    toc: "Содержание страницы"
+    toc: "На этой странице"
 
 nav:
-  - Главная🍕: index.md
-  - Статьи📝: articles.md
-  - Гайды🛠️: guides/guides.md
-  - Проекты🤖: projects/projects.md
-  - Тренажеры🎓: opros/examinations.md
-  - Паттерны🧩: patterns/patterns.md
-  - Принципы🧱: principles/principles.md
-  - Книги📚: download_books/books.md
-  - Радио📻: radio/bro_radio.md
-  - Напиши мне✍️: feedback/feedback.md
-  
-
+  - Главная: index.md
+  - Гайды: guides/guides.md
+  - Статьи: articles.md
+  - Тренажёры: opros/examinations.md
+  - Проекты: projects/projects.md
+  - Паттерны: patterns/patterns.md
+  - Принципы: principles/principles.md
+  - Книги: download_books/books.md
+  - Радио: radio/bro_radio.md
+  - Обратная связь: feedback/feedback.md
 
 extra_css:
+  - css/fonts.css
   - css/extra.css
-  - css/base.css
 
 extra_javascript:
-  - js/bubble_sort.js
+  - js/site.js
 
 markdown_extensions:
-  - codehilite:
+  - pymdownx.highlight:
+      anchor_linenums: false
+      line_spans: __span
+      pygments_lang_class: true
+      linenums: false
       guess_lang: false
-      linenums: true
+  - pymdownx.inlinehilite
   - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      permalink_title: Ссылка на этот раздел
+      toc_depth: 2-3
 
 plugins:
   - search
-  - redirects
-  - mkdocs-video
   - mermaid2
-  
 
-copyright: Copyright &copy; 2026 <a href="">Vadim</a>.
-
-
-
-
-
+copyright: Copyright &copy; 2026 Vadim · Showtime-Bro

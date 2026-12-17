@@ -1,7 +1,10 @@
-# <div class="animate__animated animate__bounce">Тест по Docker🐳</div>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+---
+description: "Пройдите тест из 15 вопросов по Docker: образы, контейнеры, тома, сети и основные команды."
+---
 
-Пройди тест по Docker! 15 вопросов, которые проверят твои знания. После завершения теста ты получишь оценку твоего уровня.
+# Тест по Docker
+
+Пройдите тест из 15 вопросов по Docker, которые проверят ваши знания. После завершения теста вы получите оценку своего уровня.
 
 <div id="quiz-container">
   <div id="question-container"></div>
