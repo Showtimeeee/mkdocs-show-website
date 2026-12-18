@@ -1834,11 +1834,6 @@ body {
   box-shadow: 0 32px 64px -28px rgba(0, 0, 0, .78), inset 0 1px 0 rgba(255, 255, 255, .06);
   font-family: var(--font-mono);
   transform: rotate(.5deg);
-  transition: transform .35s cubic-bezier(.2, .8, .2, 1);
-}
-
-.home-hero:hover .hero-terminal {
-  transform: rotate(0) translateY(-4px);
 }
 
 .hero-terminal__bar {
@@ -1901,6 +1896,18 @@ body {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+.hero-terminal__body.is-clearing .term-line,
+.term-line.term-leave {
+  animation: term-out .3s ease forwards;
+}
+
+@keyframes term-out {
+  to {
+    opacity: 0;
+    transform: translateY(-5px);
   }
 }
 
