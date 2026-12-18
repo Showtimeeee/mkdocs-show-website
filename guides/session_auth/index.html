@@ -1,0 +1,1076 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Практический IT-справочник без воды — гайды, статьи, тренажёры, паттерны и пет-проекты.">
+      
+      
+        <meta name="author" content="Vadim">
+      
+      
+        <link rel="canonical" href="https://showtimeeee.github.io/mkdocs-show-website/guides/session_auth/">
+      
+      
+      
+      
+      <link rel="icon" href="../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.5">
+    
+    
+      
+        <title>Гайд по Авторизации: Сессии - Showtime-Bro</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.8608ea7d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../css/fonts.css">
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-CRWF7DFZHT"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-CRWF7DFZHT",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-CRWF7DFZHT",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+    
+  <link rel="preload" href="../../fonts/manrope-cyrillic-400-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../fonts/manrope-latin-400-800.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#0b1020">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Showtime-Bro">
+  <meta property="og:title" content="Гайд по Авторизации: Сессии — Showtime-Bro">
+  
+    <meta property="og:description" content="Практический IT-справочник без воды — гайды, статьи, тренажёры, паттерны и пет-проекты.">
+  
+  <script>
+    // Set the theme colour before paint to avoid a bright flash in dark mode.
+    (function () {
+      try {
+        var palette = JSON.parse(localStorage.getItem('__palette')) || {};
+        var scheme = palette.index === 0 ? '#0b1020' : '#f7f8fc';
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', scheme);
+      } catch (e) {}
+    })();
+  </script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_2" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../.." title="Showtime-Bro" class="md-header__button md-logo" aria-label="Showtime-Bro" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Showtime-Bro
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Гайд по Авторизации: Сессии
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Включить светлую тему"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Включить светлую тему" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Включить тёмную тему"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Включить тёмную тему" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    <div class="header-cat" aria-hidden="true" title="Мяу!">
+      <span class="header-cat__bubble">мяу!</span>
+      <svg class="header-cat__svg" viewBox="0 0 72 48" xmlns="http://www.w3.org/2000/svg" focusable="false">
+        <g class="header-cat__tail">
+          <path d="M50 39 C64 40 68 27 61 17" fill="none" stroke="#f59e0b" stroke-width="5.2" stroke-linecap="round"/>
+          <circle cx="61" cy="17" r="2.5" fill="#fff7ed"/>
+        </g>
+        <g class="header-cat__body">
+          <path d="M23.5 48 C21.5 39.5 24.5 32.2 34 31 C44.5 32.2 48.5 39.5 46.5 48 Z" fill="#f59e0b"/>
+          <path d="M29 47.5 C28.5 42 31 38.4 34 38.2 C37 38.4 39.5 42 39 47.5 Z" fill="#fff7ed"/>
+          <ellipse cx="27.5" cy="46" rx="4" ry="2.4" fill="#fff7ed"/>
+          <ellipse cx="40.5" cy="46" rx="4" ry="2.4" fill="#fff7ed"/>
+          <path d="M23.5 32.4 C28 35.4 40 35.4 44.5 32.4" fill="none" stroke="#7c5cff" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="34" cy="36" r="2.3" fill="#22d3ee" stroke="#0e7490" stroke-width=".6"/>
+          <circle cx="33.3" cy="35.3" r=".6" fill="#fff" opacity=".8"/>
+        </g>
+        <g class="header-cat__head">
+          <g class="header-cat__ear header-cat__ear--left">
+            <path d="M21.5 19.5 L22.2 6.2 C22.3 5.4 23.2 5.1 23.9 5.6 L32.6 12.4 Z" fill="#f59e0b"/>
+            <path d="M23.8 15.8 L24.3 8.4 L29 12.4 Z" fill="#fb7185" opacity=".65"/>
+          </g>
+          <g class="header-cat__ear header-cat__ear--right">
+            <path d="M46.5 19.5 L45.8 6.2 C45.7 5.4 44.8 5.1 44.1 5.6 L35.4 12.4 Z" fill="#f59e0b"/>
+            <path d="M44.2 15.8 L43.7 8.4 L39 12.4 Z" fill="#fb7185" opacity=".65"/>
+          </g>
+          <path d="M20.6 23.2 C20.6 16.4 25.4 12.2 33.5 12.2 C41.6 12.2 46.4 16.4 46.4 23.2 C46.4 29.9 41.6 34 33.5 34 C25.4 34 20.6 29.9 20.6 23.2 Z" fill="#f59e0b"/>
+          <path d="M31.2 12.8 L31.8 16 M33.5 12.2 L33.5 15.8 M35.8 12.8 L35.2 16" fill="none" stroke="#d97706" stroke-width="1.4" stroke-linecap="round"/>
+          <ellipse cx="30" cy="28" rx="4.1" ry="3.3" fill="#fff7ed"/>
+          <ellipse cx="37" cy="28" rx="4.1" ry="3.3" fill="#fff7ed"/>
+          <path d="M32 25.3 Q33.5 24.4 35 25.3 Q34.5 27 33.5 27.1 Q32.5 27 32 25.3 Z" fill="#fb7185"/>
+          <path d="M33.5 27.1 Q33.4 29.3 31.3 29.2 M33.5 27.1 Q33.6 29.3 35.7 29.2" fill="none" stroke="#7c2d12" stroke-width=".9" stroke-linecap="round"/>
+          <g class="header-cat__eyes">
+            <circle cx="27.8" cy="22.2" r="2.1" fill="#241735"/>
+            <circle cx="39.2" cy="22.2" r="2.1" fill="#241735"/>
+            <circle cx="27.2" cy="21.6" r=".65" fill="#fff"/>
+            <circle cx="38.6" cy="21.6" r=".65" fill="#fff"/>
+            <circle cx="28.4" cy="22.8" r=".35" fill="#22d3ee"/>
+            <circle cx="39.8" cy="22.8" r=".35" fill="#22d3ee"/>
+          </g>
+          <path d="M25.5 27.2 L18.6 25.8 M25.5 29.1 L19.1 30.4 M41.5 27.2 L48.4 25.8 M41.5 29.1 L47.9 30.4" fill="none" stroke="#7c2d12" stroke-width=".9" stroke-linecap="round" opacity=".45"/>
+        </g>
+      </svg>
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Showtime-Bro" class="md-nav__button md-logo" aria-label="Showtime-Bro" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    Showtime-Bro
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Showtimeeee/mkdocs-show-website" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Showtimeeee/mkdocs-show-website
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Главная
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Гайды
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../articles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Статьи
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../opros/examinations/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Тренажёры
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/projects/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Проекты
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../patterns/patterns/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Паттерны
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../principles/principles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Принципы
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../download_books/books/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Книги
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../radio/bro_radio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Радио
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../feedback/feedback/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Обратная связь
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      Что такое сессия?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ключевые концепции
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      Схема работы (Step-by-Step)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      Способы хранения сессий на сервере
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vs-jwt-json-web-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      Сравнение: Сессии vs JWT (JSON Web Tokens)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aqa" class="md-nav__link">
+    <span class="md-ellipsis">
+      Тестирование сессионной авторизации (Для AQA)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http-" class="md-nav__link">
+    <span class="md-ellipsis">
+      🚀 Разбор важных HTTP-заголовков
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      ❓ Вопросы с собеседований (ТОП-10)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="❓ Вопросы с собеседований (ТОП-10)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. В чем разница между аутентификацией и авторизацией?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Как работает сессионная аутентификация?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-http-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Что такое HTTP-only куки и зачем они нужны?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-stateful-stateless" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Сессии — это Stateful или Stateless? Почему?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Какие проблемы возникают при использовании сессий в кластере серверов?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-logout" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Как работает Logout при использовании сессий?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-session-cookie" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. В чем разница между session и cookie?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-csrf" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Что такое CSRF и как сессии защищаются от него?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-jwt" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Чем сессии лучше JWT, а чем хуже?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Как протестировать, что сессия не "залипает" и корректно протухает?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      Заключение
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+  
+    
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/Showtimeeee/mkdocs-show-website/edit/main/docs/guides/session_auth.md" title="Редактировать страницу" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="_1">Гайд по Авторизации: Сессии<a class="headerlink" href="#_1" title="Ссылка на этот раздел">&para;</a></h1>
+<p><img alt="Клиент-серверное взаимодействие" src="../images/session_logo.jpg" /></p>
+<p>Авторизация и аутентификация — основа любого современного веб-приложения. Если ваш сайт или API помнит пользователя между запросами — скорее всего, там используются либо сессии, либо JWT-токены. В этом гайде мы подробно разберем, как работает <strong>аутентификация на основе сессий (session-based authentication)</strong>, где хранятся данные, как тестировать этот механизм и что спрашивают на собеседованиях.</p>
+<h2 id="_2">Что такое сессия?<a class="headerlink" href="#_2" title="Ссылка на этот раздел">&para;</a></h2>
+<p>В контексте веба, <strong>сессия</strong> — это полупостоянное соединение между двумя устройствами (клиентом и сервером). Сессия начинается, когда пользователь входит в систему, и заканчивается, когда он выходит из системы или закрывает браузер.</p>
+<p>Главная задача сессии — сохранять состояние между HTTP-запросами. Так как HTTP — это протокол без состояния (stateless), каждый запрос "не помнит" предыдущий. Сессии решают эту проблему.</p>
+<h2 id="_3">Ключевые концепции<a class="headerlink" href="#_3" title="Ссылка на этот раздел">&para;</a></h2>
+<p>Чтобы понимать, как работают сессии, нужно разобраться с тремя основными понятиями:</p>
+<ul>
+<li><strong>Session ID (Идентификатор сессии)</strong>: Уникальная строка, которую сервер создает при первом входе пользователя. Этот ID клиент отправляет на сервер с каждым запросом, чтобы сервер "узнал" пользователя.</li>
+<li><strong>Хранилище сессий (Session Store)</strong>: Место на сервере (или отдельном сервисе вроде Redis/Memcached), где хранятся данные сессии: корзина покупок, ID пользователя, права доступа и т.д.</li>
+<li><strong>Cookie (Куки)</strong>: Самый распространенный способ хранения Session ID на стороне клиента. Браузер автоматически прикрепляет Cookie к каждому запросу на домен.</li>
+<li><strong>Аутентификация vs Авторизация</strong>:<ul>
+<li><em>Аутентификация</em> — проверка, что пользователь — это тот, за кого себя выдает (логин/пароль).</li>
+<li><em>Авторизация</em> — проверка, что у пользователя есть права на действие (например, может ли он удалить пост).</li>
+</ul>
+</li>
+</ul>
+<h2 id="step-by-step">Схема работы (Step-by-Step)<a class="headerlink" href="#step-by-step" title="Ссылка на этот раздел">&para;</a></h2>
+<p>Процесс сессионной аутентификации выглядит так:</p>
+<ol>
+<li><strong>Клиент (браузер)</strong> отправляет POST-запрос на сервер с логином и паролем (например, на <code>/login</code>).</li>
+<li><strong>Сервер</strong> проверяет логин и пароль в базе данных. Если данные верны:<ul>
+<li>Сервер создает уникальный <strong>Session ID</strong> (например, длинную случайную строку: <code>abc123...</code>).</li>
+<li>Сервер сохраняет этот Session ID в <strong>хранилище сессий</strong> (в оперативной памяти, базе данных или Redis) и привязывает к нему данные пользователя (например, <code>user_id: 42</code>, <code>role: admin</code>).</li>
+</ul>
+</li>
+<li><strong>Сервер</strong> отправляет ответ клиенту с заголовком <code>Set-Cookie</code>. В этом заголовке указывается Session ID.
+    <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1">Set-Cookie: sessionid=abc123...; HttpOnly; Secure; SameSite=Lax
+</span></code></pre></div></li>
+<li><strong>Браузер</strong> получает ответ, видит <code>Set-Cookie</code> и сохраняет эту куку в своем хранилище.</li>
+<li>При следующем запросе к этому же сайту (например, переходе в личный кабинет), браузер автоматически добавляет заголовок <code>Cookie</code> ко всем запросам.
+    <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1">Cookie: sessionid=abc123...
+</span></code></pre></div></li>
+<li><strong>Сервер</strong> получает запрос, достает Session ID из заголовка Cookie, ищет его в хранилище сессий.<ul>
+<li>Если сессия найдена и не истекла, сервер понимает, что это пользователь <code>user_id: 42</code>.</li>
+<li>Сервер выполняет запрос (отдает данные личного кабинета) и отправляет ответ клиенту.</li>
+</ul>
+</li>
+</ol>
+<h2 id="_4">Способы хранения сессий на сервере<a class="headerlink" href="#_4" title="Ссылка на этот раздел">&para;</a></h2>
+<p>Выбор хранилища критически важен для масштабирования приложения.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Тип хранилища</strong></th>
+<th><strong>Описание</strong></th>
+<th><strong>Плюсы</strong></th>
+<th><strong>Минусы</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>In-Memory (память процесса)</strong></td>
+<td>Сессии хранятся прямо в памяти серверного приложения.</td>
+<td>Самый быстрый способ. Проще всего для разработки.</td>
+<td><strong>Не масштабируется.</strong> Если серверов несколько (кластер), у каждого будет своя память. Пользователь попадет на другой сервер — сессия потеряется.</td>
+</tr>
+<tr>
+<td><strong>База данных (SQL/NoSQL)</strong></td>
+<td>Сессии хранятся в таблице БД.</td>
+<td>Централизованное хранение. Подходит для кластеров.</td>
+<td>Медленнее, чем in-memory. Создает дополнительную нагрузку на БД.</td>
+</tr>
+<tr>
+<td><strong>Redis / Memcached</strong></td>
+<td>In-memory хранилища данных (key-value).</td>
+<td><strong>Идеальный баланс.</strong> Очень быстро (данные в RAM). Поддерживают кластеризацию. Легко удалять устаревшие сессии (TTL).</td>
+<td>Требуется поднимать и администрировать отдельный сервис (Redis).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="vs-jwt-json-web-tokens">Сравнение: Сессии vs JWT (JSON Web Tokens)<a class="headerlink" href="#vs-jwt-json-web-tokens" title="Ссылка на этот раздел">&para;</a></h2>
+<p>На собеседованиях часто просят сравнить эти два подхода.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Критерий</strong></th>
+<th><strong>Сессии</strong></th>
+<th><strong>JWT (Токены)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Где хранятся данные</strong></td>
+<td>На сервере (в хранилище сессий).</td>
+<td>В самом токене (на клиенте).</td>
+</tr>
+<tr>
+<td><strong>Состояние (State)</strong></td>
+<td>Stateful (сервер хранит состояние).</td>
+<td>Stateless (сервер не хранит состояние, только ключ для подписи).</td>
+</tr>
+<tr>
+<td><strong>Масштабирование</strong></td>
+<td>Сложнее (нужно общее хранилище сессий: Redis).</td>
+<td>Проще (любой сервер может проверить токен).</td>
+</tr>
+<tr>
+<td><strong>Инвалидация</strong></td>
+<td>Мгновенная (удалили сессию из БД — пользователь вышел).</td>
+<td>Сложная (токен живет, пока не истечет, если не использовать "черный список").</td>
+</tr>
+<tr>
+<td><strong>Размер</strong></td>
+<td>Маленький (в куке только ID).</td>
+<td>Большой (токен содержит много данных).</td>
+</tr>
+<tr>
+<td><strong>Безопасность</strong></td>
+<td>Высокая (сессия не содержит данных, только ссылка).</td>
+<td>Средняя (данные в токене, нужно подписывать и не хранить секреты).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="aqa">Тестирование сессионной авторизации (Для AQA)<a class="headerlink" href="#aqa" title="Ссылка на этот раздел">&para;</a></h2>
+<p>Как тестировщику (автоматизатору) работать с сессиями?</p>
+<ol>
+<li>
+<p><strong>Работа с Cookie в Postman:</strong></p>
+<ul>
+<li>При отправке запроса на логин, Postman автоматически перехватит <code>Set-Cookie</code> и сохранит их в менеджере кук (Cookies).</li>
+<li>Последующие запросы к тому же домену будут автоматически отправлять эти куки. Это эмулирует работу браузера.</li>
+</ul>
+</li>
+<li>
+<p><strong>Работа с Cookie в Selenium/Playwright:</strong></p>
+<ul>
+<li>Можно сохранить куки после логина и подкладывать их в новые сессии браузера, чтобы не логиниться перед каждым тестом.
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><span class="c1"># Пример для Playwright</span>
+</span><span id="__span-2-2"><span class="c1"># Сохраняем состояние после логина</span>
+</span><span id="__span-2-3"><span class="n">context</span><span class="o">.</span><span class="n">storage_state</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s2">"auth.json"</span><span class="p">)</span>
+</span><span id="__span-2-4">
+</span><span id="__span-2-5"><span class="c1"># Используем сохраненное состояние в новом тесте</span>
+</span><span id="__span-2-6"><span class="n">browser</span><span class="o">.</span><span class="n">new_context</span><span class="p">(</span><span class="n">storage_state</span><span class="o">=</span><span class="s2">"auth.json"</span><span class="p">)</span>
+</span></code></pre></div></li>
+</ul>
+</li>
+<li>
+<p><strong>Что проверять:</strong></p>
+<ul>
+<li><strong>Отсутствие сессии</strong>: Запрос без куки на защищенный ресурс должен возвращать <code>401 Unauthorized</code> или <code>302 Redirect</code> на страницу логина.</li>
+<li><strong>Время жизни (Expires)</strong>: Кука должна протухать через указанное время. Сессия на сервере тоже должна удаляться по TTL.</li>
+<li><strong>Флаги безопасности</strong>: <code>HttpOnly</code> (недоступно из JavaScript), <code>Secure</code> (только по HTTPS), <code>SameSite</code> (защита от CSRF).</li>
+<li><strong>Выход (Logout)</strong>: После вызова <code>/logout</code> сессия на сервере должна удаляться, и старый Session ID больше не должен работать.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="http-">🚀 Разбор важных HTTP-заголовков<a class="headerlink" href="#http-" title="Ссылка на этот раздел">&para;</a></h2>
+<p>При работе с сессиями нужно знать эти заголовки:</p>
+<ul>
+<li><strong><code>Set-Cookie</code></strong>: Исходящий заголовок от сервера к клиенту. Инструктирует браузер сохранить куку.<ul>
+<li><code>HttpOnly</code>: Куку нельзя прочитать через JavaScript (защита от XSS-атак).</li>
+<li><code>Secure</code>: Кука передается только по HTTPS.</li>
+<li><code>SameSite=Strict|Lax|None</code>: Защита от CSRF-атак.</li>
+<li><code>Expires</code> / <code>Max-Age</code>: Время жизни куки.</li>
+</ul>
+</li>
+<li><strong><code>Cookie</code></strong>: Входящий заголовок от клиента к серверу. Содержит все куки, которые браузер должен отправить для этого домена.</li>
+</ul>
+<hr />
+<h2 id="-10">❓ Вопросы с собеседований (ТОП-10)<a class="headerlink" href="#-10" title="Ссылка на этот раздел">&para;</a></h2>
+<p>Этот блок поможет вам подготовиться к собеседованию на позиции Manual/QA Automation и Junior/Middle Developer.</p>
+<h3 id="1">1. В чем разница между аутентификацией и авторизацией?<a class="headerlink" href="#1" title="Ссылка на этот раздел">&para;</a></h3>
+<p><strong>Ответ:</strong>
+<strong>Аутентификация (Authentication)</strong> отвечает на вопрос "Кто ты?". Это процесс проверки учетных данных (логин и пароль, биометрия). <strong>Авторизация (Authorization)</strong> отвечает на вопрос "Что тебе можно делать?". Это процесс проверки прав доступа (например, может ли пользователь с ролью "Гость" удалять товары в админке).</p>
+<h3 id="2">2. Как работает сессионная аутентификация?<a class="headerlink" href="#2" title="Ссылка на этот раздел">&para;</a></h3>
+<p><strong>Ответ:</strong>
+1. Клиент шлет логин/пароль.
+2. Сервер проверяет данные, создает уникальный Session ID и сохраняет его в своем хранилище.
+3. Сервер отправляет клиенту Session ID через заголовок <code>Set-Cookie</code>.
+4. Браузер автоматически прикрепляет этот ID в заголовке <code>Cookie</code> к каждому последующему запросу.
+5. Сервер получает запрос, находит по ID данные сессии и понимает, что это за пользователь.</p>
+<h3 id="3-http-only">3. Что такое HTTP-only куки и зачем они нужны?<a class="headerlink" href="#3-http-only" title="Ссылка на этот раздел">&para;</a></h3>
+<p><strong>Ответ:</strong>
+Это флаг, который устанавливается для Cookie (<code>HttpOnly</code>). Если он установлен, то JavaScript в браузере (например, вредоносный скрипт) не может прочитать или украсть эту куку. Это критически важная защита от <strong>XSS-атак (межсайтового скриптинга)</strong>.</p>
+<h3 id="4-stateful-stateless">4. Сессии — это Stateful или Stateless? Почему?<a class="headerlink" href="#4-stateful-stateless" title="Ссылка на этот раздел">&para;</a></h3>
+<p><strong>Ответ:</strong>
+Сессии — это <strong>Stateful (состояние хранится на сервере)</strong>. Потому что сервер хранит данные о пользователе (в памяти или Redis) и привязан к конкретному Session ID. Без этого хранилища сервер не сможет определить пользователя.</p>
+<h3 id="5">5. Какие проблемы возникают при использовании сессий в кластере серверов?<a class="headerlink" href="#5" title="Ссылка на этот раздел">&para;</a></h3>
+<p><strong>Ответ:</strong>
+Основная проблема — <strong>разделение состояния (shared state)</strong>. Если пользователь залогинился на Сервере А, а его следующий запрос попал на Сервер Б, Сервер Б не узнает его, так как сессия хранится в памяти Сервера А. Решения: использовать "липкие сессии" (sticky sessions — плохо) или централизованное хранилище, например <strong>Redis</strong> (хорошо).</p>
+<h3 id="6-logout">6. Как работает Logout при использовании сессий?<a class="headerlink" href="#6-logout" title="Ссылка на этот раздел">&para;</a></h3>
+<p><strong>Ответ:</strong>
+При выходе из системы клиент отправляет запрос на сервер (обычно <code>POST /logout</code>). Сервер должен <strong>удалить Session ID из своего хранилища</strong>. Браузер также может удалить куку, но главное — чтобы на сервере сессия перестала существовать. После этого даже если злоумышленник украдет старую куку, она не сработает.</p>
+<h3 id="7-session-cookie">7. В чем разница между <code>session</code> и <code>cookie</code>?<a class="headerlink" href="#7-session-cookie" title="Ссылка на этот раздел">&para;</a></h3>
+<p><strong>Ответ:</strong>
+<strong>Cookie</strong> — это место хранения данных на стороне клиента (браузера). <strong>Сессия</strong> — это абстракция, данные которой хранятся на сервере. В куке обычно лежит только <strong>Session ID</strong> (ключ доступа к данным сессии на сервере), а не сами данные пользователя. Не путайте: кука — это конверт, сессия — это содержимое письма в сейфе на сервере.</p>
+<h3 id="8-csrf">8. Что такое CSRF и как сессии защищаются от него?<a class="headerlink" href="#8-csrf" title="Ссылка на этот раздел">&para;</a></h3>
+<p><strong>Ответ:</strong>
+<strong>CSRF (Cross-Site Request Forgery)</strong> — тип атаки, когда злоумышленник заставляет браузер жертвы отправить запрос на сайт, где жертва аутентифицирована. Защита с помощью сессий:
+1.  <strong>SameSite Cookie</strong>: Установка атрибута <code>SameSite=Strict</code> или <code>Lax</code> запрещает браузеру отправлять куку с кросс-доменными запросами.
+2.  <strong>CSRF-токены</strong>: Сервер вкладывает в формы уникальный токен, который проверяется при отправке.</p>
+<h3 id="9-jwt">9. Чем сессии лучше JWT, а чем хуже?<a class="headerlink" href="#9-jwt" title="Ссылка на этот раздел">&para;</a></h3>
+<p><strong>Ответ:</strong>
+Сессии <strong>лучше</strong> простотой инвалидации (можно сразу "выбить" пользователя) и безопасностью (чувствительные данные не покидают сервер). Сессии <strong>хуже</strong> тем, что они сложнее для горизонтального масштабирования (нужен общий Redis) и требуют больше ресурсов сервера для хранения состояния.</p>
+<h3 id="10">10. Как протестировать, что сессия не "залипает" и корректно протухает?<a class="headerlink" href="#10" title="Ссылка на этот раздел">&para;</a></h3>
+<p><strong>Ответ:</strong>
+1.  Залогиниться, зафиксировать время.
+2.  Подождать время, больше чем <code>Max-Age</code> (или <code>Expires</code>), указанное в куке.
+3.  Обновить страницу (или отправить запрос к API).
+4.  Ожидаемый результат: нас должно выкинуть на страницу логина или вернуться ошибка <code>401 Unauthorized</code>. Также нужно проверить, что старая кука перестала работать даже вручную (через DevTools или Insomnia).</p>
+<hr />
+<h2 id="_5">Заключение<a class="headerlink" href="#_5" title="Ссылка на этот раздел">&para;</a></h2>
+<p>Понимание сессий — это фундамент для работы с любым монолитным или классическим веб-приложением. В современных микросервисах чаще используется JWT, но сессии никуда не ушли и активно применяются там, где важна безопасность и контроль над пользовательскими данными в реальном времени. Освоив этот гайд, вы будете готовы к вопросам на собеседовании и сможете грамотно тестировать механизмы авторизации.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+  <form class="md-feedback" name="feedback" hidden>
+    <fieldset>
+      <legend class="md-feedback__title">
+        Вам нравится эта страница?
+      </legend>
+      <div class="md-feedback__inner">
+        <div class="md-feedback__list">
+          
+            <button class="md-feedback__icon md-icon" type="submit" title="Да" data-md-value="1">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 9v12H1V9zm4 12a2 2 0 0 1-2-2V9c0-.55.22-1.05.59-1.41L14.17 1l1.06 1.06c.27.27.44.64.44 1.05l-.03.32L14.69 8H21a2 2 0 0 1 2 2v2c0 .26-.05.5-.14.73l-3.02 7.05C19.54 20.5 18.83 21 18 21zm0-2h9.03L21 12v-2h-8.79l1.13-5.32L9 9.03z"/></svg>
+            </button>
+          
+            <button class="md-feedback__icon md-icon" type="submit" title="Нет" data-md-value="0">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 15V3h4v12zM15 3a2 2 0 0 1 2 2v10c0 .55-.22 1.05-.59 1.41L9.83 23l-1.06-1.06c-.27-.27-.44-.64-.44-1.06l.03-.31.95-4.57H3a2 2 0 0 1-2-2v-2c0-.26.05-.5.14-.73l3.02-7.05C4.46 3.5 5.17 3 6 3zm0 2H5.97L3 12v2h8.78l-1.13 5.32L15 14.97z"/></svg>
+            </button>
+          
+        </div>
+        <div class="md-feedback__note">
+          
+            <div data-md-value="1" hidden>
+              
+              
+                
+              
+              Спасибо! Я рад, что вам понравилось.
+            </div>
+          
+            <div data-md-value="0" hidden>
+              
+              
+                
+              
+              Жаль, что вам не понравилось...
+            </div>
+          
+        </div>
+      </div>
+    </fieldset>
+  </form>
+
+
+                
+              </article>
+            </div>
+          
+  
+
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Vadim · Showtime-Bro
+    </div>
+  
+  
+</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/Showtimeeee" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:seevaa57@gmail.com" target="_blank" rel="noopener" title="Email" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l217.6 163.2c11.4 8.5 27 8.5 38.4 0l217.6-163.2c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 176v208c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V176L294.4 339.2a63.9 63.9 0 0 1-76.8 0z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.footer", "navigation.top", "navigation.tracking", "toc.follow", "content.code.copy", "content.action.edit", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.f1b6f286.min.js"></script>
+      
+        <script src="../../js/site.js"></script>
+      
+    
+  </body>
+</html>

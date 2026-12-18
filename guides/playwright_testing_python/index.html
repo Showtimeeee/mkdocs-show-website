@@ -1,0 +1,1460 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Практический IT-справочник без воды — гайды, статьи, тренажёры, паттерны и пет-проекты.">
+      
+      
+        <meta name="author" content="Vadim">
+      
+      
+        <link rel="canonical" href="https://showtimeeee.github.io/mkdocs-show-website/guides/playwright_testing_python/">
+      
+      
+      
+      
+      <link rel="icon" href="../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.5">
+    
+    
+      
+        <title>Гайд по Playwright (Python) - Showtime-Bro</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.8608ea7d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../css/fonts.css">
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-CRWF7DFZHT"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-CRWF7DFZHT",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-CRWF7DFZHT",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+    
+  <link rel="preload" href="../../fonts/manrope-cyrillic-400-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../fonts/manrope-latin-400-800.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#0b1020">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Showtime-Bro">
+  <meta property="og:title" content="Гайд по Playwright (Python) — Showtime-Bro">
+  
+    <meta property="og:description" content="Практический IT-справочник без воды — гайды, статьи, тренажёры, паттерны и пет-проекты.">
+  
+  <script>
+    // Set the theme colour before paint to avoid a bright flash in dark mode.
+    (function () {
+      try {
+        var palette = JSON.parse(localStorage.getItem('__palette')) || {};
+        var scheme = palette.index === 0 ? '#0b1020' : '#f7f8fc';
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', scheme);
+      } catch (e) {}
+    })();
+  </script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-playwright" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../.." title="Showtime-Bro" class="md-header__button md-logo" aria-label="Showtime-Bro" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Showtime-Bro
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Гайд по Playwright (Python)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Включить светлую тему"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Включить светлую тему" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Включить тёмную тему"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Включить тёмную тему" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    <div class="header-cat" aria-hidden="true" title="Мяу!">
+      <span class="header-cat__bubble">мяу!</span>
+      <svg class="header-cat__svg" viewBox="0 0 72 48" xmlns="http://www.w3.org/2000/svg" focusable="false">
+        <g class="header-cat__tail">
+          <path d="M50 39 C64 40 68 27 61 17" fill="none" stroke="#f59e0b" stroke-width="5.2" stroke-linecap="round"/>
+          <circle cx="61" cy="17" r="2.5" fill="#fff7ed"/>
+        </g>
+        <g class="header-cat__body">
+          <path d="M23.5 48 C21.5 39.5 24.5 32.2 34 31 C44.5 32.2 48.5 39.5 46.5 48 Z" fill="#f59e0b"/>
+          <path d="M29 47.5 C28.5 42 31 38.4 34 38.2 C37 38.4 39.5 42 39 47.5 Z" fill="#fff7ed"/>
+          <ellipse cx="27.5" cy="46" rx="4" ry="2.4" fill="#fff7ed"/>
+          <ellipse cx="40.5" cy="46" rx="4" ry="2.4" fill="#fff7ed"/>
+          <path d="M23.5 32.4 C28 35.4 40 35.4 44.5 32.4" fill="none" stroke="#7c5cff" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="34" cy="36" r="2.3" fill="#22d3ee" stroke="#0e7490" stroke-width=".6"/>
+          <circle cx="33.3" cy="35.3" r=".6" fill="#fff" opacity=".8"/>
+        </g>
+        <g class="header-cat__head">
+          <g class="header-cat__ear header-cat__ear--left">
+            <path d="M21.5 19.5 L22.2 6.2 C22.3 5.4 23.2 5.1 23.9 5.6 L32.6 12.4 Z" fill="#f59e0b"/>
+            <path d="M23.8 15.8 L24.3 8.4 L29 12.4 Z" fill="#fb7185" opacity=".65"/>
+          </g>
+          <g class="header-cat__ear header-cat__ear--right">
+            <path d="M46.5 19.5 L45.8 6.2 C45.7 5.4 44.8 5.1 44.1 5.6 L35.4 12.4 Z" fill="#f59e0b"/>
+            <path d="M44.2 15.8 L43.7 8.4 L39 12.4 Z" fill="#fb7185" opacity=".65"/>
+          </g>
+          <path d="M20.6 23.2 C20.6 16.4 25.4 12.2 33.5 12.2 C41.6 12.2 46.4 16.4 46.4 23.2 C46.4 29.9 41.6 34 33.5 34 C25.4 34 20.6 29.9 20.6 23.2 Z" fill="#f59e0b"/>
+          <path d="M31.2 12.8 L31.8 16 M33.5 12.2 L33.5 15.8 M35.8 12.8 L35.2 16" fill="none" stroke="#d97706" stroke-width="1.4" stroke-linecap="round"/>
+          <ellipse cx="30" cy="28" rx="4.1" ry="3.3" fill="#fff7ed"/>
+          <ellipse cx="37" cy="28" rx="4.1" ry="3.3" fill="#fff7ed"/>
+          <path d="M32 25.3 Q33.5 24.4 35 25.3 Q34.5 27 33.5 27.1 Q32.5 27 32 25.3 Z" fill="#fb7185"/>
+          <path d="M33.5 27.1 Q33.4 29.3 31.3 29.2 M33.5 27.1 Q33.6 29.3 35.7 29.2" fill="none" stroke="#7c2d12" stroke-width=".9" stroke-linecap="round"/>
+          <g class="header-cat__eyes">
+            <circle cx="27.8" cy="22.2" r="2.1" fill="#241735"/>
+            <circle cx="39.2" cy="22.2" r="2.1" fill="#241735"/>
+            <circle cx="27.2" cy="21.6" r=".65" fill="#fff"/>
+            <circle cx="38.6" cy="21.6" r=".65" fill="#fff"/>
+            <circle cx="28.4" cy="22.8" r=".35" fill="#22d3ee"/>
+            <circle cx="39.8" cy="22.8" r=".35" fill="#22d3ee"/>
+          </g>
+          <path d="M25.5 27.2 L18.6 25.8 M25.5 29.1 L19.1 30.4 M41.5 27.2 L48.4 25.8 M41.5 29.1 L47.9 30.4" fill="none" stroke="#7c2d12" stroke-width=".9" stroke-linecap="round" opacity=".45"/>
+        </g>
+      </svg>
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Showtime-Bro" class="md-nav__button md-logo" aria-label="Showtime-Bro" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    Showtime-Bro
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Showtimeeee/mkdocs-show-website" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Showtimeeee/mkdocs-show-website
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Главная
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Гайды
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../articles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Статьи
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../opros/examinations/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Тренажёры
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/projects/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Проекты
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../patterns/patterns/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Паттерны
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../principles/principles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Принципы
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../download_books/books/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Книги
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../radio/bro_radio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Радио
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../feedback/feedback/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Обратная связь
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-playwright" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Основные концепции Playwright
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-playwright" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Установка Playwright
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Написание первого теста
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-playwright" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Система локаторов в Playwright
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Система локаторов в Playwright">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1. Основные типы локаторов
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2. Композитные локаторы
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3. Работа с динамическими элементами
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4. Лучшие практики
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Система проверок и утверждений
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Система проверок и утверждений">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-api-expect" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1. API Expect (основной подход)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2. Автоматические ожидания
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3. Продвинутые проверки
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4. Лучшие практики проверок
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Локаторы и поиск элементов
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Локаторы и поиск элементов">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1. Основные методы поиска
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2. Цепочки локаторов
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3. Лучшие практики локаторов
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Автоматические ожидания
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Автоматические ожидания">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1. Явные ожидания
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2. Кастомные ожидания
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Работа с сетевыми запросами
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Работа с сетевыми запросами">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1. Перехват запросов
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2. Мокирование ответов
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Параметризация тестов
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Плагины и интеграции
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Плагины и интеграции">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.1. Популярные плагины
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.2. Пример конфигурации
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Советы по оптимизации
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Пример комплексного теста
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+  
+    
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/Showtimeeee/mkdocs-show-website/edit/main/docs/guides/playwright_testing_python.md" title="Редактировать страницу" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="playwright-python">Гайд по Playwright (Python)<a class="headerlink" href="#playwright-python" title="Ссылка на этот раздел">&para;</a></h1>
+<div><img src="https://raw.githubusercontent.com/devicons/devicon/ca28c779441053191ff11710fe24a9e6c23690d6/icons/playwright/playwright-original.svg" title="Playwright" alt="Playwright" width="500" height="500" />&nbsp;
+</div>
+
+<p>Playwright — это современный фреймворк для автоматизации тестирования веб-приложений, разработанный Microsoft. Он поддерживает все современные браузеры (Chromium, Firefox, WebKit) и предоставляет мощный API для автоматизации взаимодействия с веб-страницами. Playwright на Python сочетает в себе простоту использования с богатыми возможностями для тестирования сложных веб-приложений.</p>
+<h2 id="1-playwright">1. <strong>Основные концепции Playwright</strong><a class="headerlink" href="#1-playwright" title="Ссылка на этот раздел">&para;</a></h2>
+<p>Прежде чем начать работу с Playwright, важно понять его ключевые компоненты:</p>
+<ul>
+<li><strong>Браузерный контекст</strong>: Изолированная сессия браузера (аналог профиля пользователя)</li>
+<li><strong>Страницы (Pages)</strong>: Отдельные вкладки/окна в браузере</li>
+<li><strong>Селекторы</strong>: Механизмы поиска элементов на странице (CSS, XPath, text и др.)</li>
+<li><strong>Автоматические ожидания</strong>: Встроенные механизмы ожидания элементов и состояний</li>
+<li><strong>Перехват сетевых запросов</strong>: Возможность мониторинга и мокирования API-запросов</li>
+<li><strong>Генерация событий</strong>: Эмуляция действий пользователя (клики, ввод текста и т.д.)</li>
+</ul>
+<h2 id="2-playwright">2. <strong>Установка Playwright</strong><a class="headerlink" href="#2-playwright" title="Ссылка на этот раздел">&para;</a></h2>
+<p>Для начала работы установите Playwright через pip:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1">pip<span class="w"> </span>install<span class="w"> </span>pytest-playwright
+</span></code></pre></div>
+<p>Установите необходимые браузеры:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1">playwright<span class="w"> </span>install
+</span></code></pre></div>
+<h2 id="3">3. <strong>Написание первого теста</strong><a class="headerlink" href="#3" title="Ссылка на этот раздел">&para;</a></h2>
+<p>Создайте файл <code>test_example.py</code> с базовым тестом:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><span class="kn">from</span><span class="w"> </span><span class="nn">playwright.sync_api</span><span class="w"> </span><span class="kn">import</span> <span class="n">expect</span><span class="p">,</span> <span class="n">Page</span>
+</span><span id="__span-2-2">
+</span><span id="__span-2-3"><span class="k">def</span><span class="w"> </span><span class="nf">test_example</span><span class="p">(</span><span class="n">page</span><span class="p">:</span> <span class="n">Page</span><span class="p">):</span>
+</span><span id="__span-2-4">    <span class="n">page</span><span class="o">.</span><span class="n">goto</span><span class="p">(</span><span class="s2">"https://playwright.dev/"</span><span class="p">)</span>
+</span><span id="__span-2-5">    <span class="n">expect</span><span class="p">(</span><span class="n">page</span><span class="p">)</span><span class="o">.</span><span class="n">to_have_title</span><span class="p">(</span><span class="s2">"Playwright"</span><span class="p">)</span>
+</span><span id="__span-2-6">
+</span><span id="__span-2-7">    <span class="n">search_button</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">get_by_role</span><span class="p">(</span><span class="s2">"button"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Search"</span><span class="p">)</span>
+</span><span id="__span-2-8">    <span class="n">search_button</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span><span id="__span-2-9">
+</span><span id="__span-2-10">    <span class="n">search_box</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">get_by_placeholder</span><span class="p">(</span><span class="s2">"Search docs"</span><span class="p">)</span>
+</span><span id="__span-2-11">    <span class="n">search_box</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="s2">"locators"</span><span class="p">)</span>
+</span><span id="__span-2-12">
+</span><span id="__span-2-13">    <span class="n">first_result</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">".search-results li"</span><span class="p">)</span><span class="o">.</span><span class="n">first</span>
+</span><span id="__span-2-14">    <span class="n">expect</span><span class="p">(</span><span class="n">first_result</span><span class="p">)</span><span class="o">.</span><span class="n">to_contain_text</span><span class="p">(</span><span class="s2">"Locators"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Запустите тест:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1">pytest<span class="w"> </span>test_example.py
+</span></code></pre></div>
+<h2 id="4-playwright">4. <strong>Система локаторов в Playwright</strong><a class="headerlink" href="#4-playwright" title="Ссылка на этот раздел">&para;</a></h2>
+<p>Playwright предлагает современный подход к поиску элементов, который значительно отличается от традиционных методов Selenium. Вот полный обзор возможностей:</p>
+<h3 id="41">4.1. <strong>Основные типы локаторов</strong><a class="headerlink" href="#41" title="Ссылка на этот раздел">&para;</a></h3>
+<h4 id="_1"><strong>Текстовые локаторы</strong><a class="headerlink" href="#_1" title="Ссылка на этот раздел">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><span class="c1"># Точное совпадение текста</span>
+</span><span id="__span-4-2"><span class="n">page</span><span class="o">.</span><span class="n">get_by_text</span><span class="p">(</span><span class="s2">"Submit Form"</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span><span id="__span-4-3">
+</span><span id="__span-4-4"><span class="c1"># Частичное совпадение (регистронезависимое)</span>
+</span><span id="__span-4-5"><span class="n">page</span><span class="o">.</span><span class="n">get_by_text</span><span class="p">(</span><span class="s2">"mit for"</span><span class="p">,</span> <span class="n">exact</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">hover</span><span class="p">()</span>
+</span></code></pre></div>
+<h4 id="aria-"><strong>Ролевые локаторы (ARIA-роли)</strong><a class="headerlink" href="#aria-" title="Ссылка на этот раздел">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><span class="c1"># Стандартные роли WAI-ARIA</span>
+</span><span id="__span-5-2"><span class="n">page</span><span class="o">.</span><span class="n">get_by_role</span><span class="p">(</span><span class="s2">"button"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Close"</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span><span id="__span-5-3"><span class="n">page</span><span class="o">.</span><span class="n">get_by_role</span><span class="p">(</span><span class="s2">"checkbox"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Agree"</span><span class="p">)</span><span class="o">.</span><span class="n">check</span><span class="p">()</span>
+</span><span id="__span-5-4">
+</span><span id="__span-5-5"><span class="c1"># Комбинирование с атрибутами</span>
+</span><span id="__span-5-6"><span class="n">page</span><span class="o">.</span><span class="n">get_by_role</span><span class="p">(</span><span class="s2">"textbox"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Email"</span><span class="p">,</span> <span class="n">disabled</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="s2">"test@example.com"</span><span class="p">)</span>
+</span></code></pre></div>
+<h4 id="_2"><strong>Локаторы по атрибутам</strong><a class="headerlink" href="#_2" title="Ссылка на этот раздел">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><span class="c1"># Placeholder</span>
+</span><span id="__span-6-2"><span class="n">page</span><span class="o">.</span><span class="n">get_by_placeholder</span><span class="p">(</span><span class="s2">"Enter your name"</span><span class="p">)</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="s2">"Alex"</span><span class="p">)</span>
+</span><span id="__span-6-3">
+</span><span id="__span-6-4"><span class="c1"># Title</span>
+</span><span id="__span-6-5"><span class="n">page</span><span class="o">.</span><span class="n">get_by_title</span><span class="p">(</span><span class="s2">"Tooltip content"</span><span class="p">)</span><span class="o">.</span><span class="n">hover</span><span class="p">()</span>
+</span><span id="__span-6-6">
+</span><span id="__span-6-7"><span class="c1"># Label</span>
+</span><span id="__span-6-8"><span class="n">page</span><span class="o">.</span><span class="n">get_by_label</span><span class="p">(</span><span class="s2">"Password *"</span><span class="p">)</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="s2">"secret123"</span><span class="p">)</span>
+</span><span id="__span-6-9">
+</span><span id="__span-6-10"><span class="c1"># Alt текст изображений</span>
+</span><span id="__span-6-11"><span class="n">page</span><span class="o">.</span><span class="n">get_by_alt_text</span><span class="p">(</span><span class="s2">"Company logo"</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span></code></pre></div>
+<h4 id="_3"><strong>Специальные локаторы</strong><a class="headerlink" href="#_3" title="Ссылка на этот раздел">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><span class="c1"># data-testid (рекомендуемый подход)</span>
+</span><span id="__span-7-2"><span class="n">page</span><span class="o">.</span><span class="n">get_by_test_id</span><span class="p">(</span><span class="s2">"nav-menu"</span><span class="p">)</span><span class="o">.</span><span class="n">get_by_text</span><span class="p">(</span><span class="s2">"Home"</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span><span id="__span-7-3">
+</span><span id="__span-7-4"><span class="c1"># CSS и XPath (как fallback)</span>
+</span><span id="__span-7-5"><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">"#main &gt; .btn-primary:visible"</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span><span id="__span-7-6"><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">"//button[contains(@class, 'submit')]"</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span></code></pre></div>
+<h3 id="42">4.2. <strong>Композитные локаторы</strong><a class="headerlink" href="#42" title="Ссылка на этот раздел">&para;</a></h3>
+<h4 id="_4"><strong>Фильтрация элементов</strong><a class="headerlink" href="#_4" title="Ссылка на этот раздел">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><span class="c1"># По тексту</span>
+</span><span id="__span-8-2"><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">"tr"</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">has_text</span><span class="o">=</span><span class="s2">"Pending"</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span><span id="__span-8-3">
+</span><span id="__span-8-4"><span class="c1"># По дочерним элементам</span>
+</span><span id="__span-8-5"><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">"div.card"</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">has</span><span class="o">=</span><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">".priority-high"</span><span class="p">))</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span><span id="__span-8-6">
+</span><span id="__span-8-7"><span class="c1"># Комбинированные условия</span>
+</span><span id="__span-8-8"><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">"li.item"</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+</span><span id="__span-8-9">    <span class="n">has_text</span><span class="o">=</span><span class="s2">"Order"</span><span class="p">,</span>
+</span><span id="__span-8-10">    <span class="n">has</span><span class="o">=</span><span class="n">page</span><span class="o">.</span><span class="n">get_by_role</span><span class="p">(</span><span class="s2">"button"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Details"</span><span class="p">)</span>
+</span><span id="__span-8-11"><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span></code></pre></div>
+<h4 id="_5"><strong>Цепочки локаторов</strong><a class="headerlink" href="#_5" title="Ссылка на этот раздел">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><span class="c1"># Иерархический поиск</span>
+</span><span id="__span-9-2"><span class="n">modal</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">".modal-content"</span><span class="p">)</span>
+</span><span id="__span-9-3"><span class="n">modal</span><span class="o">.</span><span class="n">get_by_label</span><span class="p">(</span><span class="s2">"Username"</span><span class="p">)</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="s2">"user1"</span><span class="p">)</span>
+</span><span id="__span-9-4">
+</span><span id="__span-9-5"><span class="c1"># Реляционные локаторы</span>
+</span><span id="__span-9-6"><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">"div.item"</span><span class="p">)</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">".."</span><span class="p">)</span>  <span class="c1"># Родительский элемент</span>
+</span></code></pre></div>
+<h3 id="43">4.3. <strong>Работа с динамическими элементами</strong><a class="headerlink" href="#43" title="Ссылка на этот раздел">&para;</a></h3>
+<h4 id="_6"><strong>Локаторы с учетом состояния</strong><a class="headerlink" href="#_6" title="Ссылка на этот раздел">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><span class="c1"># Только видимые элементы</span>
+</span><span id="__span-10-2"><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">"button:visible"</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span><span id="__span-10-3">
+</span><span id="__span-10-4"><span class="c1"># Элементы с определенным состоянием</span>
+</span><span id="__span-10-5"><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">"input:enabled"</span><span class="p">)</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="s2">"text"</span><span class="p">)</span>
+</span><span id="__span-10-6"><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">"checkbox:checked"</span><span class="p">)</span><span class="o">.</span><span class="n">uncheck</span><span class="p">()</span>
+</span></code></pre></div>
+<h4 id="css-"><strong>Кастомные CSS-псевдоклассы</strong><a class="headerlink" href="#css-" title="Ссылка на этот раздел">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><span class="c1"># Элементы, содержащие другие элементы</span>
+</span><span id="__span-11-2"><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">"div:has(.icon-warning)"</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span><span id="__span-11-3">
+</span><span id="__span-11-4"><span class="c1"># Элементы рядом с другими</span>
+</span><span id="__span-11-5"><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">"input:right-of(:text('Username'))"</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span></code></pre></div>
+<h3 id="44">4.4. <strong>Лучшие практики</strong><a class="headerlink" href="#44" title="Ссылка на этот раздел">&para;</a></h3>
+<ol>
+<li>
+<p><strong>Приоритетность стратегий</strong>:
+   <div class="language-text highlight"><pre><span></span><code><span id="__span-12-1">1. get_by_role() + get_by_text()
+</span><span id="__span-12-2">2. get_by_test_id()
+</span><span id="__span-12-3">3. get_by_label()/get_by_placeholder()
+</span><span id="__span-12-4">4. CSS/XPath (только когда другие не работают)
+</span></code></pre></div></p>
+</li>
+<li>
+<p><strong>Паттерны именования</strong>:
+   <div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><span class="c1"># Хорошо</span>
+</span><span id="__span-13-2"><span class="n">submit_btn</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">get_by_role</span><span class="p">(</span><span class="s2">"button"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Submit"</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">))</span>
+</span><span id="__span-13-3">
+</span><span id="__span-13-4"><span class="c1"># Плохо</span>
+</span><span id="__span-13-5"><span class="n">btn</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">"//*[@id='app']/div[3]/button[2]"</span><span class="p">)</span>
+</span></code></pre></div></p>
+</li>
+<li>
+<p><strong>Переиспользование локаторов</strong>:
+   <div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><span class="c1"># В conftest.py</span>
+</span><span id="__span-14-2"><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
+</span><span id="__span-14-3"><span class="k">def</span><span class="w"> </span><span class="nf">search_input</span><span class="p">(</span><span class="n">page</span><span class="p">):</span>
+</span><span id="__span-14-4">    <span class="k">return</span> <span class="n">page</span><span class="o">.</span><span class="n">get_by_placeholder</span><span class="p">(</span><span class="s2">"Search products..."</span><span class="p">)</span>
+</span><span id="__span-14-5">
+</span><span id="__span-14-6"><span class="c1"># В тестах</span>
+</span><span id="__span-14-7"><span class="k">def</span><span class="w"> </span><span class="nf">test_search</span><span class="p">(</span><span class="n">search_input</span><span class="p">):</span>
+</span><span id="__span-14-8">    <span class="n">search_input</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="s2">"Playwright"</span><span class="p">)</span>
+</span></code></pre></div></p>
+</li>
+<li>
+<p><strong>Отладка локаторов</strong>:
+   <div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><span class="c1"># Проверка количества найденных элементов</span>
+</span><span id="__span-15-2"><span class="nb">print</span><span class="p">(</span><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">".item"</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">())</span>
+</span><span id="__span-15-3">
+</span><span id="__span-15-4"><span class="c1"># Визуализация поиска</span>
+</span><span id="__span-15-5"><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">"button"</span><span class="p">)</span><span class="o">.</span><span class="n">highlight</span><span class="p">()</span>
+</span></code></pre></div></p>
+</li>
+</ol>
+<h2 id="5">5. <strong>Система проверок и утверждений</strong><a class="headerlink" href="#5" title="Ссылка на этот раздел">&para;</a></h2>
+<p>Playwright предоставляет две основные системы проверок: <code>expect</code> и автоматические ожидания.</p>
+<h3 id="51-api-expect">5.1. <strong>API Expect (основной подход)</strong><a class="headerlink" href="#51-api-expect" title="Ссылка на этот раздел">&para;</a></h3>
+<h4 id="_7"><strong>Базовые проверки</strong><a class="headerlink" href="#_7" title="Ссылка на этот раздел">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><span class="n">expect</span><span class="p">(</span><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">".status"</span><span class="p">))</span><span class="o">.</span><span class="n">to_have_text</span><span class="p">(</span><span class="s2">"Payment successful"</span><span class="p">)</span>
+</span><span id="__span-16-2"><span class="n">expect</span><span class="p">(</span><span class="n">page</span><span class="p">)</span><span class="o">.</span><span class="n">to_have_url</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"/order/\d+$"</span><span class="p">))</span>
+</span><span id="__span-16-3"><span class="n">expect</span><span class="p">(</span><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">"img.logo"</span><span class="p">))</span><span class="o">.</span><span class="n">to_have_attribute</span><span class="p">(</span><span class="s2">"src"</span><span class="p">,</span> <span class="s2">"logo.png"</span><span class="p">)</span>
+</span></code></pre></div>
+<h4 id="_8"><strong>Проверки видимости и состояния</strong><a class="headerlink" href="#_8" title="Ссылка на этот раздел">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><span class="n">expect</span><span class="p">(</span><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">".popup"</span><span class="p">))</span><span class="o">.</span><span class="n">to_be_visible</span><span class="p">()</span>
+</span><span id="__span-17-2"><span class="n">expect</span><span class="p">(</span><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">".loader"</span><span class="p">))</span><span class="o">.</span><span class="n">to_be_hidden</span><span class="p">()</span>
+</span><span id="__span-17-3"><span class="n">expect</span><span class="p">(</span><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">"input#agree"</span><span class="p">))</span><span class="o">.</span><span class="n">to_be_checked</span><span class="p">()</span>
+</span><span id="__span-17-4"><span class="n">expect</span><span class="p">(</span><span class="n">page</span><span class="o">.</span><span class="n">get_by_role</span><span class="p">(</span><span class="s2">"button"</span><span class="p">))</span><span class="o">.</span><span class="n">to_be_disabled</span><span class="p">()</span>
+</span></code></pre></div>
+<h4 id="_9"><strong>Проверки коллекций</strong><a class="headerlink" href="#_9" title="Ссылка на этот раздел">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><span class="n">rows</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">"table tr"</span><span class="p">)</span>
+</span><span id="__span-18-2"><span class="n">expect</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">to_have_count</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</span><span id="__span-18-3"><span class="n">expect</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">not_to_have_count</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span id="__span-18-4"><span class="n">expect</span><span class="p">(</span><span class="n">rows</span><span class="o">.</span><span class="n">first</span><span class="p">)</span><span class="o">.</span><span class="n">to_have_text</span><span class="p">(</span><span class="s2">"First item"</span><span class="p">)</span>
+</span><span id="__span-18-5"><span class="n">expect</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">to_contain_text</span><span class="p">([</span><span class="s2">"Item 1"</span><span class="p">,</span> <span class="s2">"Item 2"</span><span class="p">])</span>
+</span></code></pre></div>
+<h3 id="52">5.2. <strong>Автоматические ожидания</strong><a class="headerlink" href="#52" title="Ссылка на этот раздел">&para;</a></h3>
+<p>Все действия Playwright автоматически ожидают готовности элементов:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><span class="c1"># Автоматически ждет:</span>
+</span><span id="__span-19-2"><span class="c1"># - пока элемент появится в DOM</span>
+</span><span id="__span-19-3"><span class="c1"># - станет видимым</span>
+</span><span id="__span-19-4"><span class="c1"># - перестанет быть анимированным</span>
+</span><span id="__span-19-5"><span class="c1"># - будет получать события</span>
+</span><span id="__span-19-6"><span class="n">page</span><span class="o">.</span><span class="n">click</span><span class="p">(</span><span class="s2">"button.submit"</span><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="53">5.3. <strong>Продвинутые проверки</strong><a class="headerlink" href="#53" title="Ссылка на этот раздел">&para;</a></h3>
+<h4 id="_10"><strong>Проверки снимков</strong><a class="headerlink" href="#_10" title="Ссылка на этот раздел">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><span class="c1"># Текстовые снимки</span>
+</span><span id="__span-20-2"><span class="n">expect</span><span class="p">(</span><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">".output"</span><span class="p">))</span><span class="o">.</span><span class="n">to_have_text</span><span class="p">(</span><span class="s2">"Expected result"</span><span class="p">)</span>
+</span><span id="__span-20-3">
+</span><span id="__span-20-4"><span class="c1"># Визуальные снимки (требует playwright-screenshot)</span>
+</span><span id="__span-20-5"><span class="n">expect</span><span class="p">(</span><span class="n">page</span><span class="p">)</span><span class="o">.</span><span class="n">to_have_screenshot</span><span class="p">(</span><span class="s2">"homepage.png"</span><span class="p">)</span>
+</span></code></pre></div>
+<h4 id="_11"><strong>Проверки сети</strong><a class="headerlink" href="#_11" title="Ссылка на этот раздел">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><span class="c1"># Ожидание запроса</span>
+</span><span id="__span-21-2"><span class="k">with</span> <span class="n">page</span><span class="o">.</span><span class="n">expect_request</span><span class="p">(</span><span class="s2">"**/api/data"</span><span class="p">)</span> <span class="k">as</span> <span class="n">req</span><span class="p">:</span>
+</span><span id="__span-21-3">    <span class="n">page</span><span class="o">.</span><span class="n">click</span><span class="p">(</span><span class="s2">"button.fetch-data"</span><span class="p">)</span>
+</span><span id="__span-21-4"><span class="k">assert</span> <span class="n">req</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"GET"</span>
+</span><span id="__span-21-5">
+</span><span id="__span-21-6"><span class="c1"># Ожидание ответа</span>
+</span><span id="__span-21-7"><span class="k">with</span> <span class="n">page</span><span class="o">.</span><span class="n">expect_response</span><span class="p">(</span><span class="s2">"**/api/save"</span><span class="p">)</span> <span class="k">as</span> <span class="n">resp</span><span class="p">:</span>
+</span><span id="__span-21-8">    <span class="n">page</span><span class="o">.</span><span class="n">click</span><span class="p">(</span><span class="s2">"button.save"</span><span class="p">)</span>
+</span><span id="__span-21-9"><span class="k">assert</span> <span class="n">resp</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="mi">200</span>
+</span></code></pre></div>
+<h4 id="_12"><strong>Кастомные условия</strong><a class="headerlink" href="#_12" title="Ссылка на этот раздел">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-22-1"><span class="k">def</span><span class="w"> </span><span class="nf">is_loading_complete</span><span class="p">(</span><span class="n">page</span><span class="p">):</span>
+</span><span id="__span-22-2">    <span class="k">return</span> <span class="n">page</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="s2">"() =&gt; !window.isLoading"</span><span class="p">)</span>
+</span><span id="__span-22-3">
+</span><span id="__span-22-4"><span class="n">page</span><span class="o">.</span><span class="n">wait_for_function</span><span class="p">(</span><span class="n">is_loading_complete</span><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="54">5.4. <strong>Лучшие практики проверок</strong><a class="headerlink" href="#54" title="Ссылка на этот раздел">&para;</a></h3>
+<ol>
+<li>
+<p><strong>Принцип одной проверки на тест</strong>:
+   <div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><span class="c1"># Хорошо</span>
+</span><span id="__span-23-2"><span class="k">def</span><span class="w"> </span><span class="nf">test_order_complete</span><span class="p">(</span><span class="n">page</span><span class="p">):</span>
+</span><span id="__span-23-3">    <span class="n">complete_msg</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">".order-complete"</span><span class="p">)</span>
+</span><span id="__span-23-4">    <span class="n">expect</span><span class="p">(</span><span class="n">complete_msg</span><span class="p">)</span><span class="o">.</span><span class="n">to_be_visible</span><span class="p">()</span>
+</span><span id="__span-23-5">    <span class="n">expect</span><span class="p">(</span><span class="n">complete_msg</span><span class="p">)</span><span class="o">.</span><span class="n">to_contain_text</span><span class="p">(</span><span class="s2">"Thank you"</span><span class="p">)</span>
+</span><span id="__span-23-6">
+</span><span id="__span-23-7"><span class="c1"># Плохо (множество несвязанных проверок)</span>
+</span><span id="__span-23-8"><span class="k">def</span><span class="w"> </span><span class="nf">test_multiple_things</span><span class="p">(</span><span class="n">page</span><span class="p">):</span>
+</span><span id="__span-23-9">    <span class="n">expect</span><span class="p">(</span><span class="o">...</span><span class="p">)</span><span class="o">.</span><span class="n">to_be_visible</span><span class="p">()</span>
+</span><span id="__span-23-10">    <span class="n">expect</span><span class="p">(</span><span class="o">...</span><span class="p">)</span><span class="o">.</span><span class="n">to_have_text</span><span class="p">()</span>
+</span><span id="__span-23-11">    <span class="n">expect</span><span class="p">(</span><span class="o">...</span><span class="p">)</span><span class="o">.</span><span class="n">to_have_count</span><span class="p">()</span>
+</span></code></pre></div></p>
+</li>
+<li>
+<p><strong>Именованные проверки</strong>:
+   <div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><span class="k">def</span><span class="w"> </span><span class="nf">assert_order_status</span><span class="p">(</span><span class="n">page</span><span class="p">,</span> <span class="n">status</span><span class="p">):</span>
+</span><span id="__span-24-2">    <span class="n">expect</span><span class="p">(</span><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">".order-status"</span><span class="p">))</span><span class="o">.</span><span class="n">to_have_text</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
+</span><span id="__span-24-3">
+</span><span id="__span-24-4"><span class="k">def</span><span class="w"> </span><span class="nf">test_orders</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">assert_order_status</span><span class="p">):</span>
+</span><span id="__span-24-5">    <span class="n">assert_order_status</span><span class="p">(</span><span class="s2">"Processing"</span><span class="p">)</span>
+</span></code></pre></div></p>
+</li>
+<li>
+<p><strong>Гибкие таймауты</strong>:
+   <div class="language-python highlight"><pre><span></span><code><span id="__span-25-1"><span class="c1"># Глобальный таймаут</span>
+</span><span id="__span-25-2"><span class="n">expect</span><span class="o">.</span><span class="n">set_options</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="mi">15_000</span><span class="p">)</span>
+</span><span id="__span-25-3">
+</span><span id="__span-25-4"><span class="c1"># Локальный таймаут</span>
+</span><span id="__span-25-5"><span class="n">expect</span><span class="p">(</span><span class="n">locator</span><span class="p">)</span><span class="o">.</span><span class="n">to_have_text</span><span class="p">(</span><span class="s2">"Done"</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">30_000</span><span class="p">)</span>
+</span></code></pre></div></p>
+</li>
+<li>
+<p><strong>Информативные сообщения</strong>:
+   <div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><span class="n">expect</span><span class="p">(</span><span class="n">search_results</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="s2">"Should display 10 search results"</span><span class="p">)</span><span class="o">.</span><span class="n">to_have_count</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+</span></code></pre></div></p>
+</li>
+<li>
+<p><strong>Негативные проверки</strong>:
+   <div class="language-python highlight"><pre><span></span><code><span id="__span-27-1"><span class="n">expect</span><span class="p">(</span><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">".error"</span><span class="p">))</span><span class="o">.</span><span class="n">not_to_be_visible</span><span class="p">()</span>
+</span><span id="__span-27-2"><span class="n">expect</span><span class="p">(</span><span class="n">page</span><span class="p">)</span><span class="o">.</span><span class="n">not_to_have_url</span><span class="p">(</span><span class="s2">"/error"</span><span class="p">)</span>
+</span></code></pre></div></p>
+</li>
+</ol>
+<p>Эти системы проверок делают тесты Playwright максимально читаемыми и устойчивыми к изменениям в приложении.</p>
+<h2 id="6">6. <strong>Локаторы и поиск элементов</strong><a class="headerlink" href="#6" title="Ссылка на этот раздел">&para;</a></h2>
+<p>Playwright предлагает несколько способов поиска элементов:</p>
+<h3 id="61">6.1. <strong>Основные методы поиска</strong><a class="headerlink" href="#61" title="Ссылка на этот раздел">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-28-1"><span class="c1"># По тексту</span>
+</span><span id="__span-28-2"><span class="n">page</span><span class="o">.</span><span class="n">get_by_text</span><span class="p">(</span><span class="s2">"Submit"</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span><span id="__span-28-3">
+</span><span id="__span-28-4"><span class="c1"># По атрибуту [placeholder]</span>
+</span><span id="__span-28-5"><span class="n">page</span><span class="o">.</span><span class="n">get_by_placeholder</span><span class="p">(</span><span class="s2">"Username"</span><span class="p">)</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="s2">"user"</span><span class="p">)</span>
+</span><span id="__span-28-6">
+</span><span id="__span-28-7"><span class="c1"># По label</span>
+</span><span id="__span-28-8"><span class="n">page</span><span class="o">.</span><span class="n">get_by_label</span><span class="p">(</span><span class="s2">"Password"</span><span class="p">)</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="s2">"secret"</span><span class="p">)</span>
+</span><span id="__span-28-9">
+</span><span id="__span-28-10"><span class="c1"># По роли ARIA</span>
+</span><span id="__span-28-11"><span class="n">page</span><span class="o">.</span><span class="n">get_by_role</span><span class="p">(</span><span class="s2">"button"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Sign in"</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span><span id="__span-28-12">
+</span><span id="__span-28-13"><span class="c1"># По title атрибуту</span>
+</span><span id="__span-28-14"><span class="n">page</span><span class="o">.</span><span class="n">get_by_title</span><span class="p">(</span><span class="s2">"Info"</span><span class="p">)</span><span class="o">.</span><span class="n">hover</span><span class="p">()</span>
+</span><span id="__span-28-15">
+</span><span id="__span-28-16"><span class="c1"># По CSS или XPath</span>
+</span><span id="__span-28-17"><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">"button.submit"</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span><span id="__span-28-18"><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">"//button[contains(text(),'Submit')]"</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span></code></pre></div>
+<h3 id="62">6.2. <strong>Цепочки локаторов</strong><a class="headerlink" href="#62" title="Ссылка на этот раздел">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-29-1"><span class="c1"># Ищем форму, затем поле внутри нее</span>
+</span><span id="__span-29-2"><span class="n">form</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">".auth-form"</span><span class="p">)</span>
+</span><span id="__span-29-3"><span class="n">form</span><span class="o">.</span><span class="n">get_by_role</span><span class="p">(</span><span class="s2">"textbox"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"username"</span><span class="p">)</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="s2">"test"</span><span class="p">)</span>
+</span><span id="__span-29-4">
+</span><span id="__span-29-5"><span class="c1"># Фильтрация элементов</span>
+</span><span id="__span-29-6"><span class="n">active_items</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">"li.item"</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">has_text</span><span class="o">=</span><span class="s2">"Active"</span><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="63">6.3. <strong>Лучшие практики локаторов</strong><a class="headerlink" href="#63" title="Ссылка на этот раздел">&para;</a></h3>
+<ol>
+<li><strong>Приоритеты методов</strong>:</li>
+<li><code>get_by_role()</code> - лучший выбор для доступных элементов</li>
+<li><code>get_by_text()</code> - для элементов с уникальным текстом</li>
+<li><code>get_by_test_id()</code> - для специальных data-атрибутов</li>
+<li>
+<p>CSS/XPath - когда другие методы не подходят</p>
+</li>
+<li>
+<p><strong>Избегайте хрупких селекторов</strong>:
+   <div class="language-python highlight"><pre><span></span><code><span id="__span-30-1"><span class="c1"># Плохо - зависит от структуры DOM</span>
+</span><span id="__span-30-2"><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">"body &gt; div &gt; div &gt; button"</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span><span id="__span-30-3">
+</span><span id="__span-30-4"><span class="c1"># Хорошо - использует семантические атрибуты</span>
+</span><span id="__span-30-5"><span class="n">page</span><span class="o">.</span><span class="n">get_by_role</span><span class="p">(</span><span class="s2">"button"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Submit"</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span></code></pre></div></p>
+</li>
+<li>
+<p><strong>Используйте пользовательские атрибуты</strong>:
+   <div class="language-html highlight"><pre><span></span><code><span id="__span-31-1"><span class="p">&lt;</span><span class="nt">button</span> <span class="na">data-testid</span><span class="o">=</span><span class="s">"submit-button"</span><span class="p">&gt;</span>Submit<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+</span></code></pre></div>
+   <div class="language-python highlight"><pre><span></span><code><span id="__span-32-1"><span class="n">page</span><span class="o">.</span><span class="n">get_by_test_id</span><span class="p">(</span><span class="s2">"submit-button"</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span></code></pre></div></p>
+</li>
+</ol>
+<h2 id="7">7. <strong>Автоматические ожидания</strong><a class="headerlink" href="#7" title="Ссылка на этот раздел">&para;</a></h2>
+<p>Playwright автоматически ожидает готовности элементов перед действиями. Дополнительные возможности:</p>
+<h3 id="71">7.1. <strong>Явные ожидания</strong><a class="headerlink" href="#71" title="Ссылка на этот раздел">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-33-1"><span class="c1"># Ожидание появления элемента</span>
+</span><span id="__span-33-2"><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">".loading-spinner"</span><span class="p">)</span><span class="o">.</span><span class="n">wait_for</span><span class="p">(</span><span class="n">state</span><span class="o">=</span><span class="s2">"hidden"</span><span class="p">)</span>
+</span><span id="__span-33-3">
+</span><span id="__span-33-4"><span class="c1"># Ожидание текста в элементе</span>
+</span><span id="__span-33-5"><span class="n">expect</span><span class="p">(</span><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">".status"</span><span class="p">))</span><span class="o">.</span><span class="n">to_have_text</span><span class="p">(</span><span class="s2">"Success"</span><span class="p">)</span>
+</span><span id="__span-33-6">
+</span><span id="__span-33-7"><span class="c1"># Ожидание URL</span>
+</span><span id="__span-33-8"><span class="n">expect</span><span class="p">(</span><span class="n">page</span><span class="p">)</span><span class="o">.</span><span class="n">to_have_url</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"/success$"</span><span class="p">))</span>
+</span><span id="__span-33-9">
+</span><span id="__span-33-10"><span class="c1"># Ожидание загрузки страницы</span>
+</span><span id="__span-33-11"><span class="n">page</span><span class="o">.</span><span class="n">wait_for_url</span><span class="p">(</span><span class="s2">"**/dashboard"</span><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="72">7.2. <strong>Кастомные ожидания</strong><a class="headerlink" href="#72" title="Ссылка на этот раздел">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-34-1"><span class="c1"># Ожидание кастомного условия</span>
+</span><span id="__span-34-2"><span class="k">def</span><span class="w"> </span><span class="nf">is_loading_finished</span><span class="p">(</span><span class="n">page</span><span class="p">):</span>
+</span><span id="__span-34-3">    <span class="k">return</span> <span class="n">page</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="s2">"() =&gt; window.isLoading === false"</span><span class="p">)</span>
+</span><span id="__span-34-4">
+</span><span id="__span-34-5"><span class="n">page</span><span class="o">.</span><span class="n">wait_for_function</span><span class="p">(</span><span class="n">is_loading_finished</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="8">8. <strong>Работа с сетевыми запросами</strong><a class="headerlink" href="#8" title="Ссылка на этот раздел">&para;</a></h2>
+<p>Playwright позволяет перехватывать и мокировать API-запросы:</p>
+<h3 id="81">8.1. <strong>Перехват запросов</strong><a class="headerlink" href="#81" title="Ссылка на этот раздел">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-35-1"><span class="k">def</span><span class="w"> </span><span class="nf">test_api_intercept</span><span class="p">(</span><span class="n">page</span><span class="p">:</span> <span class="n">Page</span><span class="p">):</span>
+</span><span id="__span-35-2">    <span class="c1"># Перехватываем все запросы к API</span>
+</span><span id="__span-35-3">    <span class="k">with</span> <span class="n">page</span><span class="o">.</span><span class="n">expect_request</span><span class="p">(</span><span class="s2">"**/api/users/*"</span><span class="p">)</span> <span class="k">as</span> <span class="n">request</span><span class="p">:</span>
+</span><span id="__span-35-4">        <span class="n">page</span><span class="o">.</span><span class="n">click</span><span class="p">(</span><span class="s2">"button.load-users"</span><span class="p">)</span>
+</span><span id="__span-35-5">
+</span><span id="__span-35-6">    <span class="n">intercepted_request</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">value</span>
+</span><span id="__span-35-7">    <span class="k">assert</span> <span class="n">intercepted_request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"GET"</span>
+</span></code></pre></div>
+<h3 id="82">8.2. <strong>Мокирование ответов</strong><a class="headerlink" href="#82" title="Ссылка на этот раздел">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-36-1"><span class="k">def</span><span class="w"> </span><span class="nf">test_api_mock</span><span class="p">(</span><span class="n">page</span><span class="p">:</span> <span class="n">Page</span><span class="p">):</span>
+</span><span id="__span-36-2">    <span class="c1"># Мокируем API ответ</span>
+</span><span id="__span-36-3">    <span class="n">page</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"**/api/users"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">route</span><span class="p">:</span> <span class="n">route</span><span class="o">.</span><span class="n">fulfill</span><span class="p">(</span>
+</span><span id="__span-36-4">        <span class="n">status</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span>
+</span><span id="__span-36-5">        <span class="n">content_type</span><span class="o">=</span><span class="s2">"application/json"</span><span class="p">,</span>
+</span><span id="__span-36-6">        <span class="n">body</span><span class="o">=</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">([{</span><span class="s2">"id"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Mocked User"</span><span class="p">}]),</span>
+</span><span id="__span-36-7">    <span class="p">))</span>
+</span><span id="__span-36-8">
+</span><span id="__span-36-9">    <span class="n">page</span><span class="o">.</span><span class="n">goto</span><span class="p">(</span><span class="s2">"/users-page"</span><span class="p">)</span>
+</span><span id="__span-36-10">    <span class="n">expect</span><span class="p">(</span><span class="n">page</span><span class="o">.</span><span class="n">locator</span><span class="p">(</span><span class="s2">".user-name"</span><span class="p">))</span><span class="o">.</span><span class="n">to_have_text</span><span class="p">(</span><span class="s2">"Mocked User"</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="9">9. <strong>Параметризация тестов</strong><a class="headerlink" href="#9" title="Ссылка на этот раздел">&para;</a></h2>
+<p>Как и в Pytest, тесты можно параметризировать:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-37-1"><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+</span><span id="__span-37-2">
+</span><span id="__span-37-3"><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">"username,password"</span><span class="p">,</span> <span class="p">[</span>
+</span><span id="__span-37-4">    <span class="p">(</span><span class="s2">"user1"</span><span class="p">,</span> <span class="s2">"pass1"</span><span class="p">),</span>
+</span><span id="__span-37-5">    <span class="p">(</span><span class="s2">"test_user"</span><span class="p">,</span> <span class="s2">"secure_pass"</span><span class="p">),</span>
+</span><span id="__span-37-6"><span class="p">])</span>
+</span><span id="__span-37-7"><span class="k">def</span><span class="w"> </span><span class="nf">test_login</span><span class="p">(</span><span class="n">page</span><span class="p">:</span> <span class="n">Page</span><span class="p">,</span> <span class="n">username</span><span class="p">,</span> <span class="n">password</span><span class="p">):</span>
+</span><span id="__span-37-8">    <span class="n">page</span><span class="o">.</span><span class="n">goto</span><span class="p">(</span><span class="s2">"/login"</span><span class="p">)</span>
+</span><span id="__span-37-9">    <span class="n">page</span><span class="o">.</span><span class="n">get_by_label</span><span class="p">(</span><span class="s2">"Username"</span><span class="p">)</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="n">username</span><span class="p">)</span>
+</span><span id="__span-37-10">    <span class="n">page</span><span class="o">.</span><span class="n">get_by_label</span><span class="p">(</span><span class="s2">"Password"</span><span class="p">)</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="n">password</span><span class="p">)</span>
+</span><span id="__span-37-11">    <span class="n">page</span><span class="o">.</span><span class="n">get_by_role</span><span class="p">(</span><span class="s2">"button"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Login"</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span><span id="__span-37-12">    <span class="n">expect</span><span class="p">(</span><span class="n">page</span><span class="p">)</span><span class="o">.</span><span class="n">to_have_url</span><span class="p">(</span><span class="s2">"/dashboard"</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="10">10. <strong>Плагины и интеграции</strong><a class="headerlink" href="#10" title="Ссылка на этот раздел">&para;</a></h2>
+<h3 id="101">10.1. <strong>Популярные плагины</strong><a class="headerlink" href="#101" title="Ссылка на этот раздел">&para;</a></h3>
+<ul>
+<li><strong>pytest-playwright</strong>: Основная интеграция Playwright с pytest</li>
+<li><strong>pytest-base-url</strong>: Управление базовыми URL для тестов</li>
+<li><strong>pytest-parallel</strong>: Параллельное выполнение тестов</li>
+<li><strong>allure-pytest</strong>: Генерация отчетов Allure</li>
+</ul>
+<h3 id="102">10.2. <strong>Пример конфигурации</strong><a class="headerlink" href="#102" title="Ссылка на этот раздел">&para;</a></h3>
+<p><code>conftest.py</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-38-1"><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+</span><span id="__span-38-2"><span class="kn">from</span><span class="w"> </span><span class="nn">playwright.sync_api</span><span class="w"> </span><span class="kn">import</span> <span class="n">Playwright</span>
+</span><span id="__span-38-3">
+</span><span id="__span-38-4"><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span><span class="p">(</span><span class="n">scope</span><span class="o">=</span><span class="s2">"session"</span><span class="p">)</span>
+</span><span id="__span-38-5"><span class="k">def</span><span class="w"> </span><span class="nf">browser_context_args</span><span class="p">(</span><span class="n">browser_context_args</span><span class="p">):</span>
+</span><span id="__span-38-6">    <span class="k">return</span> <span class="p">{</span>
+</span><span id="__span-38-7">        <span class="o">**</span><span class="n">browser_context_args</span><span class="p">,</span>
+</span><span id="__span-38-8">        <span class="s2">"viewport"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"width"</span><span class="p">:</span> <span class="mi">1920</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">:</span> <span class="mi">1080</span><span class="p">},</span>
+</span><span id="__span-38-9">        <span class="s2">"ignore_https_errors"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-38-10">    <span class="p">}</span>
+</span></code></pre></div></p>
+<h2 id="11">11. <strong>Советы по оптимизации</strong><a class="headerlink" href="#11" title="Ссылка на этот раздел">&para;</a></h2>
+<ol>
+<li>
+<p><strong>Используйте один браузер для всех тестов</strong>:
+   <div class="language-python highlight"><pre><span></span><code><span id="__span-39-1"><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span><span class="p">(</span><span class="n">scope</span><span class="o">=</span><span class="s2">"session"</span><span class="p">)</span>
+</span><span id="__span-39-2"><span class="k">def</span><span class="w"> </span><span class="nf">browser</span><span class="p">(</span><span class="n">playwright</span><span class="p">):</span>
+</span><span id="__span-39-3">    <span class="k">return</span> <span class="n">playwright</span><span class="o">.</span><span class="n">chromium</span><span class="o">.</span><span class="n">launch</span><span class="p">()</span>
+</span></code></pre></div></p>
+</li>
+<li>
+<p><strong>Включайте трассировку для отладки</strong>:
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-40-1">pytest<span class="w"> </span>--tracing<span class="o">=</span>on
+</span></code></pre></div></p>
+</li>
+<li>
+<p><strong>Используйте storage state для аутентификации</strong>:
+   <div class="language-python highlight"><pre><span></span><code><span id="__span-41-1"><span class="k">def</span><span class="w"> </span><span class="nf">test_auth</span><span class="p">(</span><span class="n">browser</span><span class="p">):</span>
+</span><span id="__span-41-2">    <span class="n">context</span> <span class="o">=</span> <span class="n">browser</span><span class="o">.</span><span class="n">new_context</span><span class="p">()</span>
+</span><span id="__span-41-3">    <span class="n">page</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">new_page</span><span class="p">()</span>
+</span><span id="__span-41-4">    <span class="c1"># Выполняем логин</span>
+</span><span id="__span-41-5">    <span class="n">context</span><span class="o">.</span><span class="n">storage_state</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s2">"auth.json"</span><span class="p">)</span>
+</span></code></pre></div></p>
+</li>
+<li>
+<p><strong>Параллелизация тестов</strong>:
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-42-1">pytest<span class="w"> </span>--numprocesses<span class="o">=</span>auto
+</span></code></pre></div></p>
+</li>
+<li>
+<p><strong>Генерация отчетов</strong>:
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-43-1">pytest<span class="w"> </span>--html<span class="o">=</span>report.html<span class="w"> </span>--self-contained-html
+</span></code></pre></div></p>
+</li>
+</ol>
+<h2 id="12">12. <strong>Пример комплексного теста</strong><a class="headerlink" href="#12" title="Ссылка на этот раздел">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-44-1"><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+</span><span id="__span-44-2"><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+</span><span id="__span-44-3"><span class="kn">from</span><span class="w"> </span><span class="nn">playwright.sync_api</span><span class="w"> </span><span class="kn">import</span> <span class="n">expect</span>
+</span><span id="__span-44-4">
+</span><span id="__span-44-5"><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">e2e</span>
+</span><span id="__span-44-6"><span class="k">def</span><span class="w"> </span><span class="nf">test_complete_flow</span><span class="p">(</span><span class="n">page</span><span class="p">):</span>
+</span><span id="__span-44-7">    <span class="c1"># Навигация и проверка заголовка</span>
+</span><span id="__span-44-8">    <span class="n">page</span><span class="o">.</span><span class="n">goto</span><span class="p">(</span><span class="s2">"https://demo.playwright.dev/todomvc"</span><span class="p">)</span>
+</span><span id="__span-44-9">    <span class="n">expect</span><span class="p">(</span><span class="n">page</span><span class="p">)</span><span class="o">.</span><span class="n">to_have_title</span><span class="p">(</span><span class="s2">"React • TodoMVC"</span><span class="p">)</span>
+</span><span id="__span-44-10">
+</span><span id="__span-44-11">    <span class="c1"># Добавление задач</span>
+</span><span id="__span-44-12">    <span class="n">new_todo</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">get_by_placeholder</span><span class="p">(</span><span class="s2">"What needs to be done?"</span><span class="p">)</span>
+</span><span id="__span-44-13">    <span class="n">new_todo</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="s2">"Buy milk"</span><span class="p">)</span>
+</span><span id="__span-44-14">    <span class="n">new_todo</span><span class="o">.</span><span class="n">press</span><span class="p">(</span><span class="s2">"Enter"</span><span class="p">)</span>
+</span><span id="__span-44-15">    <span class="n">new_todo</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="s2">"Pay bills"</span><span class="p">)</span>
+</span><span id="__span-44-16">    <span class="n">new_todo</span><span class="o">.</span><span class="n">press</span><span class="p">(</span><span class="s2">"Enter"</span><span class="p">)</span>
+</span><span id="__span-44-17">
+</span><span id="__span-44-18">    <span class="c1"># Проверка добавленных задач</span>
+</span><span id="__span-44-19">    <span class="n">todo_items</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">get_by_test_id</span><span class="p">(</span><span class="s2">"todo-item"</span><span class="p">)</span>
+</span><span id="__span-44-20">    <span class="n">expect</span><span class="p">(</span><span class="n">todo_items</span><span class="p">)</span><span class="o">.</span><span class="n">to_have_count</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</span><span id="__span-44-21">    <span class="n">expect</span><span class="p">(</span><span class="n">todo_items</span><span class="o">.</span><span class="n">first</span><span class="p">)</span><span class="o">.</span><span class="n">to_have_text</span><span class="p">(</span><span class="s2">"Buy milk"</span><span class="p">)</span>
+</span><span id="__span-44-22">
+</span><span id="__span-44-23">    <span class="c1"># Отметка задачи как выполненной</span>
+</span><span id="__span-44-24">    <span class="n">todo_items</span><span class="o">.</span><span class="n">first</span><span class="o">.</span><span class="n">get_by_role</span><span class="p">(</span><span class="s2">"checkbox"</span><span class="p">)</span><span class="o">.</span><span class="n">check</span><span class="p">()</span>
+</span><span id="__span-44-25">
+</span><span id="__span-44-26">    <span class="c1"># Фильтрация задач</span>
+</span><span id="__span-44-27">    <span class="n">page</span><span class="o">.</span><span class="n">get_by_role</span><span class="p">(</span><span class="s2">"link"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Active"</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span><span id="__span-44-28">    <span class="n">expect</span><span class="p">(</span><span class="n">todo_items</span><span class="p">)</span><span class="o">.</span><span class="n">to_have_count</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-44-29">
+</span><span id="__span-44-30">    <span class="c1"># Очистка выполненных задач</span>
+</span><span id="__span-44-31">    <span class="n">page</span><span class="o">.</span><span class="n">get_by_role</span><span class="p">(</span><span class="s2">"link"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Completed"</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span><span id="__span-44-32">    <span class="n">page</span><span class="o">.</span><span class="n">get_by_text</span><span class="p">(</span><span class="s2">"Clear completed"</span><span class="p">)</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+</span><span id="__span-44-33">    <span class="n">expect</span><span class="p">(</span><span class="n">todo_items</span><span class="p">)</span><span class="o">.</span><span class="n">to_have_count</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Этот гайд охватывает основные аспекты работы с Playwright на Python. Фреймворк продолжает развиваться, поэтому рекомендуется следить за обновлениями в <a href="https://playwright.dev/python/docs/intro">официальной документации</a>.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+  <form class="md-feedback" name="feedback" hidden>
+    <fieldset>
+      <legend class="md-feedback__title">
+        Вам нравится эта страница?
+      </legend>
+      <div class="md-feedback__inner">
+        <div class="md-feedback__list">
+          
+            <button class="md-feedback__icon md-icon" type="submit" title="Да" data-md-value="1">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 9v12H1V9zm4 12a2 2 0 0 1-2-2V9c0-.55.22-1.05.59-1.41L14.17 1l1.06 1.06c.27.27.44.64.44 1.05l-.03.32L14.69 8H21a2 2 0 0 1 2 2v2c0 .26-.05.5-.14.73l-3.02 7.05C19.54 20.5 18.83 21 18 21zm0-2h9.03L21 12v-2h-8.79l1.13-5.32L9 9.03z"/></svg>
+            </button>
+          
+            <button class="md-feedback__icon md-icon" type="submit" title="Нет" data-md-value="0">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 15V3h4v12zM15 3a2 2 0 0 1 2 2v10c0 .55-.22 1.05-.59 1.41L9.83 23l-1.06-1.06c-.27-.27-.44-.64-.44-1.06l.03-.31.95-4.57H3a2 2 0 0 1-2-2v-2c0-.26.05-.5.14-.73l3.02-7.05C4.46 3.5 5.17 3 6 3zm0 2H5.97L3 12v2h8.78l-1.13 5.32L15 14.97z"/></svg>
+            </button>
+          
+        </div>
+        <div class="md-feedback__note">
+          
+            <div data-md-value="1" hidden>
+              
+              
+                
+              
+              Спасибо! Я рад, что вам понравилось.
+            </div>
+          
+            <div data-md-value="0" hidden>
+              
+              
+                
+              
+              Жаль, что вам не понравилось...
+            </div>
+          
+        </div>
+      </div>
+    </fieldset>
+  </form>
+
+
+                
+              </article>
+            </div>
+          
+  
+
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Vadim · Showtime-Bro
+    </div>
+  
+  
+</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/Showtimeeee" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:seevaa57@gmail.com" target="_blank" rel="noopener" title="Email" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l217.6 163.2c11.4 8.5 27 8.5 38.4 0l217.6-163.2c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 176v208c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V176L294.4 339.2a63.9 63.9 0 0 1-76.8 0z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.footer", "navigation.top", "navigation.tracking", "toc.follow", "content.code.copy", "content.action.edit", "search.highlight", "search.suggest"], "search": "../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.f1b6f286.min.js"></script>
+      
+        <script src="../../js/site.js"></script>
+      
+    
+  </body>
+</html>
